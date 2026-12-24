@@ -1,0 +1,84 @@
+{
+  "values": {
+    "minecraft:blaze_rod": {
+      "burn_time": 400,
+      "energy_per_tick": 50
+    },
+    "minecraft:blaze_powder": {
+      "burn_time": 200,
+      "energy_per_tick": 50
+    },
+    "minecraft:coal_block": {
+      "burn_time": 400,
+      "energy_per_tick": 25
+    },
+    "minecraft:coal": {
+      "burn_time": 45,
+      "energy_per_tick": 25
+    },
+    "minecraft:charcoal": {
+      "burn_time": 45,
+      "energy_per_tick": 25
+    },
+    "#minecraft:logs": {
+      "burn_time": 30,
+      "energy_per_tick": 20
+    },
+      "#minecraft:planks": {
+      "burn_time": 10,
+      "energy_per_tick": 10
+    },
+    "minecraft:stick": {
+      "burn_time": 5,
+      "energy_per_tick": 10
+    },
+    "#minecraft:bamboo_blocks": {
+      "burn_time": 25,
+      "energy_per_tick": 20
+    },
+    "#minecraft:wooden_stairs": {
+      "burn_time": 10,
+      "energy_per_tick": 10
+    },
+    "#minecraft:wooden_fences": {
+      "burn_time": 10,
+      "energy_per_tick": 10
+    },
+    "#minecraft:fence_gates": {
+      "burn_time": 10,
+      "energy_per_tick": 10
+    },
+    "#minecraft:boats": {
+      "burn_time": 40,
+      "energy_per_tick": 10
+    },
+    "#minecraft:wooden_slabs": {
+      "burn_time": 5,
+      "energy_per_tick": 10
+    },
+    "#minecraft:saplings": {
+      "burn_time": 5,
+      "energy_per_tick": 10
+    },
+    "minecraft:dried_kelp_block": {
+      "burn_time": 112,
+      "energy_per_tick": 25
+    },
+    "minecraft:dried_kelp": {
+      "burn_time": 16,
+      "energy_per_tick": 20
+    },
+    "minecraft:scaffolding": {
+      "burn_time": 10,
+      "energy_per_tick": 10
+    },
+    "minecraft:bowl": {
+      "burn_time": 5,
+      "energy_per_tick": 10
+    },
+    "minecraft:bamboo": {
+      "burn_time": 5,
+      "energy_per_tick": 5
+    }
+  }
+}

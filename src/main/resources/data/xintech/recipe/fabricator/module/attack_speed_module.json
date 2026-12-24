@@ -1,0 +1,19 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    " R ",
+    " X ",
+    " E "
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "E": "minecraft:repeater"
+  },
+  "result": {
+    "id": "xintech:attack_speed_module",
+    "count": 1
+  }
+}
+
+

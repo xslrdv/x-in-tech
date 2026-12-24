@@ -1,0 +1,18 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    "RRR",
+    "GWG",
+    " C "
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "R": "minecraft:redstone",
+    "W": "xintech:silicon_wafer",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "xintech:microchip",
+    "count": 1
+  }
+}

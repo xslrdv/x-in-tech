@@ -1,0 +1,19 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    " R ",
+    "CXG",
+    " M "
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "C": "minecraft:comparator",
+    "G": "minecraft:gold_nugget",
+    "M": "xintech:microchip"
+  },
+  "result": {
+    "id": "xintech:energy_saving_module",
+    "count": 1
+  }
+}

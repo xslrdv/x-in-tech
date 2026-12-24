@@ -1,0 +1,16 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    " W ",
+    "WXW",
+    " W "
+  ],
+  "key": {
+    "X": "xintech:upgrade_base",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "xintech:sound_upgrade",
+    "count": 1
+  }
+}

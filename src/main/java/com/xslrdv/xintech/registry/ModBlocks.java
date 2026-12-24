@@ -1,0 +1,46 @@
+package com.xslrdv.xintech.registry;
+
+import com.xslrdv.xintech.XInTech;
+import com.xslrdv.xintech.block.FabricatorBlock;
+import com.xslrdv.xintech.block.FurnaceGeneratorBlock;
+
+import net.minecraft.world.level.block.Block;
+import net.neoforged.bus.api.IEventBus;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ModBlocks {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(XInTech.MODID);
+
+    public static final DeferredBlock<Block> FABRICATOR = 
+        BLOCKS.registerBlock(
+            "fabricator",
+            props -> new FabricatorBlock(props
+                .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
+    public static final DeferredBlock<Block> REINFORCED_FRAME = 
+        BLOCKS.registerSimpleBlock(
+            "reinforced_frame",
+            () -> BlockBehaviour.Properties.of()
+                .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON)
+        );
+
+    public static final DeferredBlock<Block> FURNACE_GENERATOR = 
+        BLOCKS.registerBlock(
+            "furnace_generator",
+            props -> new FurnaceGeneratorBlock(props
+                .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
+    public static void register(IEventBus eventBus) {
+        BLOCKS.register(eventBus);
+    }
+}

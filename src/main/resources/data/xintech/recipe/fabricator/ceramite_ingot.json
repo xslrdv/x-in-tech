@@ -1,0 +1,19 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    "BFB",
+    "CIC",
+    "MFM"
+  ],
+  "key": {
+    "B": "minecraft:clay_ball",
+    "F": "minecraft:flint",
+    "C": "#minecraft:coals",
+    "M": "minecraft:bone_meal",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "xintech:ceramite_ingot",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    " R ",
+    "AXS",
+    "   "
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "A": "#minecraft:axes",
+    "S": "#minecraft:shovels"
+  },
+  "result": {
+    "id": "xintech:utility_module",
+    "count": 1
+  }
+}

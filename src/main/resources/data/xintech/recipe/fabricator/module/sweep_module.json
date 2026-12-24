@@ -1,0 +1,18 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    " R ",
+    "LXC",
+    "   "
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "L": "minecraft:lead",
+    "C": "minecraft:iron_chain"
+  },
+  "result": {
+    "id": "xintech:sweep_module",
+    "count": 1
+  }
+}

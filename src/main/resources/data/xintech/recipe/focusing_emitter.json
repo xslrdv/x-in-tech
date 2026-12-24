@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "DAD",
+    "CEI"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "R": "minecraft:redstone",
+    "D": "minecraft:diamond",
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:copper_ingot",
+    "E": "minecraft:emerald",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "xintech:focusing_emitter",
+    "count": 1
+  }
+}

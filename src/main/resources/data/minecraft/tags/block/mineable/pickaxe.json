@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "xintech:fabricator",
+    "xintech:reinforced_frame",
+    "xintech:furnace_generator"
+  ]
+}

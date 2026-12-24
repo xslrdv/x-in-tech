@@ -1,0 +1,17 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    " R ",
+    " X ",
+    " M "
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "M": "xintech:microchip"
+  },
+  "result": {
+    "id": "xintech:efficiency_module",
+    "count": 1
+  }
+}

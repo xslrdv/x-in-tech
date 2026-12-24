@@ -1,0 +1,17 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    " R ",
+    "RXR",
+    "CRC"
+  ],
+  "key": {
+    "X": "xintech:upgrade_base",
+    "R": "minecraft:redstone",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "xintech:energy_upgrade",
+    "count": 1
+  }
+}

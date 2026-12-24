@@ -1,0 +1,12 @@
+{
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "minecraft:sand",
+    "#minecraft:coals",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "xintech:silicon_wafer",
+    "count": 1
+  }
+}

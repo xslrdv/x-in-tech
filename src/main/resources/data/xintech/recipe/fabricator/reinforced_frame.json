@@ -1,0 +1,14 @@
+{
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    [
+      "minecraft:cobbled_deepslate",
+      "minecraft:deepslate"
+    ],
+    "xintech:ceramite_ingot"
+  ],
+  "result": {
+    "id": "xintech:reinforced_frame",
+    "count": 1
+  }
+}

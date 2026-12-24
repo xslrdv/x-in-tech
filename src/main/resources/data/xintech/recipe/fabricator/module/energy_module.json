@@ -1,0 +1,17 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    "R R",
+    "GXG",
+    "R R"
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "xintech:energy_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    "LRL",
+    "DXD",
+    "LCL"
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "L": "minecraft:lapis_lazuli",
+    "D": "minecraft:diamond",
+    "C": "minecraft:crying_obsidian"
+  },
+  "result": {
+    "id": "xintech:fortune_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "[json]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+  "files.exclude": {
+    ".gradle": true,
+    "gradle": true,
+    ".vscode": true,
+    "build": true,
+    "src/main/templates": true,
+    "TEMPLATE_LICENSE.txt": true,
+    "LICENSE": true,
+    "settings.gradle": true,
+    "gradlew.bat": true,
+    "gradlew": true,
+    "build.gradle": true,
+    ".gitignore": true,
+    ".gitattributes": true,
+    "gradle.properties": true,
+    "README.md": true,
+    "raw_assets": true,
+    "run": true,
+    "bin": true,
+    ".eclipse": true
+  }
+}

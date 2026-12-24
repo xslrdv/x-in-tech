@@ -1,0 +1,77 @@
+package com.xslrdv.xintech.registry;
+
+import com.xslrdv.xintech.block.entity.FabricatorBlockEntity;
+import com.xslrdv.xintech.item.EnergyCellItem;
+import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
+
+public class ModCapabilities {
+
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(
+            Capabilities.Energy.ITEM,
+            (stack, access) -> {
+                if (!(stack.getItem() instanceof EnergyCellItem cell)) {
+                    return null;
+                }
+                return new ItemAccessEnergyHandler(
+                    access,
+                    ModDataComponents.STORED_ENERGY.get(),
+                    cell.getCapacity(),
+                    cell.getMaxInsert(),
+                    cell.getMaxExtract()
+                );
+            },
+            ModItems.ENERGY_CELL.get()
+        );
+
+        event.registerItem(
+            Capabilities.Energy.ITEM,
+            (stack, access) -> new ItemAccessEnergyHandler(
+                access,
+                ModDataComponents.STORED_ENERGY.get(),
+                FabricatorBlockEntity.CAPACITY,
+                FabricatorBlockEntity.MAX_INSERT,
+                0 // charge only
+            ),
+            ModItems.FABRICATOR.get()
+        );
+
+        event.registerBlockEntity(
+            Capabilities.Energy.BLOCK,
+            ModBlockEntities.FABRICATOR.get(),
+            (blockEntity, side) -> blockEntity.getEnergyStorage()
+        );
+
+        event.registerItem(
+            Capabilities.Energy.ITEM,
+            (stack, access) -> new ItemAccessEnergyHandler(
+                access,
+                ModDataComponents.STORED_ENERGY.get(),
+                DisintegratorItem.getCapacity(stack),
+                DisintegratorItem.MAX_RECEIVE,
+                0
+            ),
+            ModItems.DISINTEGRATOR.get()
+        );
+
+        event.registerBlockEntity(
+            Capabilities.Energy.BLOCK,
+            ModBlockEntities.FURNACE_GENERATOR.get(),
+            (be, side) -> be.getEnergyHandlerForSide(side)
+        );
+        event.registerBlockEntity(
+            Capabilities.Item.BLOCK,
+            ModBlockEntities.FURNACE_GENERATOR.get(),
+            (be, side) -> be.getItemCapHandler(side)
+        );
+    }
+
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(ModCapabilities::registerCapabilities);
+    }
+}
