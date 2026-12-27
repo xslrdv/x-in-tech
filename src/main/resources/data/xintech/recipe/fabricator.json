@@ -1,0 +1,24 @@
+{
+  "type": "xintech:energy_transfer_shaped",
+  "category": "misc",
+  "pattern": [
+    "XSE",
+    "RCG",
+    "DLI"
+  ],
+  "key": {
+    "X": "xintech:energy_cell",
+    "S": "xintech:synthesis_core",
+    "E": "xintech:focusing_emitter",
+    "R": "minecraft:redstone",
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:deepslate",
+    "L": "minecraft:glass",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "xintech:fabricator",
+    "count": 1
+  }
+}

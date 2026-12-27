@@ -1,0 +1,12 @@
+{
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "xintech:module_base",
+    "minecraft:redstone",
+    "xintech:ceramite_ingot"
+  ],
+  "result": {
+    "id": "xintech:damage_module",
+    "count": 1
+  }
+}

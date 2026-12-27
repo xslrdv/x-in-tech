@@ -1,0 +1,32 @@
+{
+  "fabricator_work": {
+    "subtitle": "subtitles.xintech.fabricator_work",
+    "sounds": [
+      "xintech:fabricator_work"
+    ]
+  },
+  "disintegrator_hit": {
+    "subtitle": "subtitles.xintech.disintegrator_hit",
+    "sounds": [
+      "xintech:disintegrator_hit"
+    ]
+  },
+  "energy_shield_block": {
+    "subtitle": "subtitles.xintech.energy_shield_block",
+    "sounds": [
+      "xintech:energy_shield_block"
+    ]
+  },
+  "energy_shield_block_raw": {
+    "subtitle": "subtitles.xintech.energy_shield_block_raw",
+    "sounds": [
+      "xintech:energy_shield_block_raw"
+    ]
+  },
+  "energy_shield_thorns": {
+    "subtitle": "subtitles.xintech.energy_shield_thorns",
+    "sounds": [
+      "xintech:energy_shield_thorns"
+    ]
+  }
+}

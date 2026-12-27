@@ -1,0 +1,12 @@
+{
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "xintech:module_base",
+    "minecraft:redstone",
+    "minecraft:lightning_rod"
+  ],
+  "result": {
+    "id": "xintech:thorns_module",
+    "count": 1
+  }
+}

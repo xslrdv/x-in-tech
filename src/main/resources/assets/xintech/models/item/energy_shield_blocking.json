@@ -1,0 +1,21 @@
+{
+  "parent": "xintech:item/energy_shield",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0 , 4, 0]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 4, 0]
+    },
+    "firstperson_righthand": {
+      "rotation": [11, -11, 16],
+      "translation": [-4.75, 7, 2.75]
+    },
+    "firstperson_lefthand": {
+      "rotation": [8, -11, 16],
+      "translation": [-4.75, 7, 2.75]
+    }
+  }
+}

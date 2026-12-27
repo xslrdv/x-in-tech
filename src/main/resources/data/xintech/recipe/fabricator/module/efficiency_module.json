@@ -1,0 +1,12 @@
+{
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "xintech:module_base",
+    "minecraft:redstone",
+    "xintech:microchip"
+  ],
+  "result": {
+    "id": "xintech:efficiency_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "xintech:module_base",
+    "minecraft:redstone",
+    "#minecraft:hoes"
+  ],
+  "result": {
+    "id": "xintech:hoe_module",
+    "count": 1
+  }
+}

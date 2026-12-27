@@ -1,0 +1,22 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    "DXD",
+    "XMX",
+    "REC"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "X": "xintech:ceramite_ingot",
+    "M": "xintech:microchip",
+    "E": "xintech:energy_cell",
+    "R": "minecraft:redstone",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "xintech:disintegrator",
+    "count": 1
+  },
+  "energy": 5000,
+  "time": 320
+}

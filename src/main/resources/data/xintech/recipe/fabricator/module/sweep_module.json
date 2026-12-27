@@ -1,0 +1,13 @@
+{
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "xintech:module_base",
+    "minecraft:redstone",
+    "minecraft:lead",
+    "minecraft:iron_chain"
+  ],
+  "result": {
+    "id": "xintech:sweep_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "xintech:fabricator_shaped",
+  "pattern": [
+    "LRL",
+    "EXE",
+    "LCL"
+  ],
+  "key": {
+    "X": "xintech:module_base",
+    "R": "minecraft:redstone",
+    "L": "minecraft:lapis_lazuli",
+    "E": "minecraft:emerald",
+    "C": "minecraft:crying_obsidian"
+  },
+  "result": {
+    "id": "xintech:looting_module",
+    "count": 1
+  }
+}
