@@ -1,15 +1,10 @@
 {
-  "type": "xintech:fabricator_shaped",
-  "pattern": [
-    " R ",
-    "RXR",
-    " C "
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "xintech:upgrade_base",
+    "minecraft:redstone",
+    "minecraft:redstone"
   ],
-  "key": {
-    "X": "xintech:upgrade_base",
-    "R": "minecraft:redstone",
-    "C": "minecraft:copper_ingot"
-  },
   "result": {
     "id": "xintech:energy_upgrade",
     "count": 1

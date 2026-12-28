@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "RCR",
-    "GRG",
-    "RIR"
+    "RGR",
+    " I ",
+    "RCR"
   ],
   "key": {
     "R": "minecraft:redstone",
-    "C": "minecraft:copper_ingot",
     "G": "minecraft:gold_nugget",
-    "I": "minecraft:iron_ingot"
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot"
   },
   "result": {
     "id": "xintech:energy_cell",

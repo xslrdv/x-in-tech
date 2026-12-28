@@ -1,15 +1,11 @@
 {
-  "type": "xintech:fabricator_shaped",
-  "pattern": [
-    " R ",
-    "GXG",
-    " G "
+  "type": "xintech:fabricator_shapeless",
+  "ingredients": [
+    "xintech:upgrade_base",
+    "minecraft:redstone",
+    "minecraft:gold_nugget",
+    "minecraft:gold_nugget"
   ],
-  "key": {
-    "X": "xintech:upgrade_base",
-    "R": "minecraft:redstone",
-    "G": "minecraft:gold_nugget"
-  },
   "result": {
     "id": "xintech:speed_upgrade",
     "count": 1
