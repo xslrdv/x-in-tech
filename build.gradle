@@ -39,6 +39,7 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            programArguments.addAll '--width', '2368', '--height', '1332'
         }
 
         server {

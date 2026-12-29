@@ -36,7 +36,7 @@ public class ModBlocks {
             "furnace_generator",
             props -> new FurnaceGeneratorBlock(props
                 .strength(3.5F, 6.0F)
-                .sound(BlockSoundSets.IRON)
+                .sound(BlockSoundSets.STONE)
                 .noOcclusion())
         );
 

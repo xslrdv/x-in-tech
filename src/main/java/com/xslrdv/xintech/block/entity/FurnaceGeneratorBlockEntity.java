@@ -194,6 +194,7 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements WorldlyC
 
     private boolean isFront(@Nullable Direction side) {
         if (side == null) return true;
+        if (side == Direction.UP) return false;
         Direction facing = this.getBlockState().getValue(FurnaceGeneratorBlock.FACING);
         return side == facing;
     }
@@ -266,7 +267,7 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements WorldlyC
         }
 
         be.chargeItemInSlot();
-        be.pushEnergyToBack();
+        be.pushEnergyToFront();
 
         if (dirty) {
             be.setChanged();
@@ -311,20 +312,19 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements WorldlyC
         return handler != null && handler.getCapacityAsInt() > 0;
     }
 
-    private void pushEnergyToBack() {
+    private void pushEnergyToFront() {
         if (this.level == null) return;
 
         int currentEnergy = getStoredEnergy();
         if (currentEnergy <= 0) return;
 
         Direction facing = this.getBlockState().getValue(FurnaceGeneratorBlock.FACING);
-        Direction backSide = facing.getOpposite();
-        BlockPos targetPos = this.worldPosition.relative(backSide);
+        BlockPos targetPos = this.worldPosition.relative(facing);
 
         EnergyHandler targetEnergy = this.level.getCapability(
             Capabilities.Energy.BLOCK,
             targetPos,
-            facing
+            facing.getOpposite()
         );
         if (targetEnergy == null) return;
 

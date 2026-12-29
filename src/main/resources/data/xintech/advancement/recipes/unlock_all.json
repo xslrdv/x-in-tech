@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "always": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "xintech:energy_cell",
+      "xintech:synthesis_core",
+      "xintech:focusing_emitter",
+      "xintech:fabricator",
+      "xintech:furnace_generator"
+    ]
+  }
+}
