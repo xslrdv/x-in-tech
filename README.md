@@ -18,7 +18,7 @@ This mod represents the author's personal vision of the game: it introduces sci-
 ## ✨ Features
 
 * 🔬 **Industrial Sci-Fi Style** - Blends industrial manufacturing with futuristic synthesis, from portable mini-synthesizers and ceramite alloys to molecular reactors and spatial tech.
-* 🧩 **Vanilla-Friendly Isolation** - Runs as a self-contained technological progression alongside the base game, keeping all vanilla recipes, blocks, and mechanics completely untouched.
+* 🌿 **Vanilla-Friendly Isolation** - Runs as a self-contained technological progression alongside the base game, keeping all vanilla recipes, blocks, and mechanics completely untouched.
 * ⚖️ **Balanced Progression** - Carefully tuned recipes, energy systems, and upgrades designed to feel fair, rewarding, and consistent throughout your entire survival journey.
 
 ---
