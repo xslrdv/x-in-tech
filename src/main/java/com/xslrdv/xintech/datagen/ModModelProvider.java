@@ -27,11 +27,15 @@ public class ModModelProvider extends ModelProvider {
         ModItems.FABRICATOR.get(),
         ModItems.DISINTEGRATOR.get(),
         ModItems.ENERGY_SHIELD.get(),
+        ModItems.ITEM_CONTAINER.get(),
+        ModItems.ITEM_CLUSTER.get(),
         ModItems.FURNACE_GENERATOR.get()
     );
 
     private static final Set<Holder<Block>> CUSTOM_MODEL_BLOCKS = Set.of(
         ModBlocks.FABRICATOR,
+        ModBlocks.ITEM_CONTAINER,
+        ModBlocks.ITEM_CLUSTER,
         ModBlocks.FURNACE_GENERATOR
     );
 

@@ -148,9 +148,9 @@ public class FabricatorScreen extends AbstractContainerScreen<FabricatorMenu> {
 
     public FabricatorScreen(FabricatorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, 293, 187);
-        this.titleLabelX = 124;
+        this.titleLabelX = 125;
         this.titleLabelY = 7;
-        this.inventoryLabelX = 124;
+        this.inventoryLabelX = 125;
         this.inventoryLabelY = 94;
     }
 

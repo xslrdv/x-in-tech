@@ -9,8 +9,7 @@
       "xintech:energy_cell",
       "xintech:synthesis_core",
       "xintech:focusing_emitter",
-      "xintech:fabricator",
-      "xintech:furnace_generator"
+      "xintech:fabricator"
     ]
   }
 }

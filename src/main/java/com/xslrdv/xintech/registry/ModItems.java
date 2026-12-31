@@ -116,6 +116,18 @@ public class ModItems {
             ModBlocks.REINFORCED_FRAME
         );
 
+    public static final DeferredItem<BlockItem> ITEM_CONTAINER =
+        ITEMS.registerSimpleBlockItem(
+            "item_container",
+            ModBlocks.ITEM_CONTAINER
+        );
+
+    public static final DeferredItem<BlockItem> ITEM_CLUSTER =
+        ITEMS.registerSimpleBlockItem(
+            "item_cluster",
+            ModBlocks.ITEM_CLUSTER
+        );
+
     public static final DeferredItem<FurnaceGeneratorItem> FURNACE_GENERATOR =
         ITEMS.registerItem(
             "furnace_generator",

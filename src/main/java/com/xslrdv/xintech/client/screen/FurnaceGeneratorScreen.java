@@ -26,19 +26,22 @@ public class FurnaceGeneratorScreen extends AbstractContainerScreen<FurnaceGener
 
     // Energy
     private static final int ENERGY_GAUGE_X = 164;
-    private static final int ENERGY_GAUGE_Y = 21;
+    private static final int ENERGY_GAUGE_Y = 18;
     private static final int ENERGY_GAUGE_WIDTH = 4;
-    private static final int ENERGY_GAUGE_HEIGHT = 43;
+    private static final int ENERGY_GAUGE_HEIGHT = 30;
     private static final int ENERGY_TEX_U = 177;
     private static final int ENERGY_TEX_V = 1;
 
     // Text FE/t
     private static final int GEN_TEXT_X = 40;
-    private static final int GEN_TEXT_Y = 51;
+    private static final int GEN_TEXT_Y = 42;
 
     public FurnaceGeneratorScreen(FurnaceGeneratorMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title, 176, 166);
-        this.inventoryLabelY = this.imageHeight - 94;
+        super(menu, playerInventory, title, 176, 168);
+        this.titleLabelX = 8;
+        this.titleLabelY = 7;
+        this.inventoryLabelX = 8;
+        this.inventoryLabelY = 75;
     }
 
     @Override

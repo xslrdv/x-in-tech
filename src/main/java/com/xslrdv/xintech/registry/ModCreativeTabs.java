@@ -58,6 +58,9 @@ public class ModCreativeTabs {
 
                 output.accept(ModItems.REINFORCED_FRAME.get());
 
+                output.accept(ModItems.ITEM_CONTAINER.get());
+                output.accept(ModItems.ITEM_CLUSTER.get());
+
                 output.accept(ModItems.FURNACE_GENERATOR.get());
             })
             .build();

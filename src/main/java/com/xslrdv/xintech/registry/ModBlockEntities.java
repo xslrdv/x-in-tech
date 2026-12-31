@@ -3,6 +3,8 @@ package com.xslrdv.xintech.registry;
 import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.entity.FabricatorBlockEntity;
 import com.xslrdv.xintech.block.entity.FurnaceGeneratorBlockEntity;
+import com.xslrdv.xintech.block.entity.ItemClusterBlockEntity;
+import com.xslrdv.xintech.block.entity.ItemContainerBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,6 +23,24 @@ public class ModBlockEntities {
             () -> new BlockEntityType<>(
                 FabricatorBlockEntity::new,
                 ModBlocks.FABRICATOR.get()
+            )
+        );
+
+    public static final Supplier<BlockEntityType<ItemContainerBlockEntity>> ITEM_CONTAINER =
+        BLOCK_ENTITIES.register(
+            "item_container",
+            () -> new BlockEntityType<>(
+                ItemContainerBlockEntity::new,
+                ModBlocks.ITEM_CONTAINER.get()
+            )
+        );
+
+    public static final Supplier<BlockEntityType<ItemClusterBlockEntity>> ITEM_CLUSTER =
+        BLOCK_ENTITIES.register(
+            "item_cluster",
+            () -> new BlockEntityType<>(
+                ItemClusterBlockEntity::new,
+                ModBlocks.ITEM_CLUSTER.get()
             )
         );
 

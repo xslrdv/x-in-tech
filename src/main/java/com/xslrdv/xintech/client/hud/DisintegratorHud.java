@@ -23,10 +23,6 @@ public class DisintegratorHud implements IHudBlock {
         DisintegratorMode mode = DisintegratorItem.getMode(stack);
         DisintegratorEfficiency efficiency = DisintegratorItem.getEfficiency(stack);
 
-        int stored = DisintegratorItem.getStoredEnergy(stack);
-        int capacity = Math.max(1, DisintegratorItem.getCapacity(stack));
-        int percent = Math.round((stored * 100.0f) / capacity);
-
         return List.of(
             new HudLine(
                 Component.translatable("tooltip." + XInTech.MODID + ".mode", mode.getDisplayName()),
@@ -35,10 +31,6 @@ public class DisintegratorHud implements IHudBlock {
             new HudLine(
                 Component.translatable("tooltip." + XInTech.MODID + ".efficiency", efficiency.getMultiplierDisplayName()),
                 0xFF55FFFF // turquoise (diamond)
-            ),
-            new HudLine(
-                Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", percent + "%"),
-                0xFFFF5555 // red (redstone)
             )
         );
     }

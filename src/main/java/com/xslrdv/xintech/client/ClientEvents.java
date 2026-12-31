@@ -7,10 +7,14 @@ import com.xslrdv.xintech.client.screen.EfficiencyScreen;
 import com.xslrdv.xintech.client.screen.ModeScreen;
 import com.xslrdv.xintech.client.screen.FabricatorScreen;
 import com.xslrdv.xintech.client.screen.FurnaceGeneratorScreen;
+import com.xslrdv.xintech.client.screen.ItemClusterScreen;
+import com.xslrdv.xintech.client.screen.ItemContainerScreen;
 import com.xslrdv.xintech.client.screen.ModificationScreen;
 import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
 import com.xslrdv.xintech.menu.FabricatorMenu;
 import com.xslrdv.xintech.menu.FurnaceGeneratorMenu;
+import com.xslrdv.xintech.menu.ItemClusterMenu;
+import com.xslrdv.xintech.menu.ItemContainerMenu;
 import com.xslrdv.xintech.menu.ModificationMenu;
 import com.xslrdv.xintech.network.OpenModificationPayload;
 import com.xslrdv.xintech.registry.ModMenus;
@@ -59,6 +63,16 @@ public class ClientEvents {
                 ModMenus.MODIFICATION.getId(),
                 (MenuScreens.ScreenConstructor<ModificationMenu, ModificationScreen>)
                     ModificationScreen::new
+            );
+            helper.register(
+                ModMenus.ITEM_CONTAINER.getId(),
+                (MenuScreens.ScreenConstructor<ItemContainerMenu, ItemContainerScreen>)
+                    ItemContainerScreen::new
+            );
+            helper.register(
+                ModMenus.ITEM_CLUSTER.getId(),
+                (MenuScreens.ScreenConstructor<ItemClusterMenu, ItemClusterScreen>)
+                    ItemClusterScreen::new
             );
             helper.register(
                 ModMenus.FURNACE_GENERATOR.getId(),

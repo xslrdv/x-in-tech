@@ -115,8 +115,15 @@
   "item.xintech.thorns_module.short": "Thorns",
   "item.xintech.thorns_module.desc": "Discharges energy back at melee attackers on block.",
 
+  "block.xintech.item_container": "Item Container",
+  "tooltip.xintech.item_container.desc": "Has %s rows and %s columns (%s slots) for storing items in a single block.",
+
+  "block.xintech.item_cluster": "Item Cluster",
+  "tooltip.xintech.item_cluster.desc": "Stores up to %s of a single item in a single block.",
+  "tooltip.xintech.item_cluster.stored": "Item: %s x%s",
+
   "item.xintech.furnace_generator": "Furnace Generator",
   "block.xintech.furnace_generator": "Furnace Generator",
-  "tooltip.xintech.furnace_generator.desc": "Generates Forge Energy (FE) by burning solid fuels.",
-  "container.xintech.furnace_generator": "Furnace Generator"
+  "tooltip.xintech.furnace_generator.desc": "Generates Forge Energy (FE) by burning solid fuels."
+
 }

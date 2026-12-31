@@ -38,6 +38,12 @@ public final class ClientTooltipEvents {
         else if (stack.getItem() instanceof ModuleItem) {
             ModuleTooltip.addItemTooltip(stack, event.getToolTip());
         }
+        else if (stack.is(ModItems.ITEM_CONTAINER.get())) {
+            ItemContainerTooltip.addItemTooltip(stack, event.getToolTip());
+        }
+        else if (stack.is(ModItems.ITEM_CONTAINER.get())) {
+            ItemClusterTooltip.addItemTooltip(stack, event.getToolTip());
+        }
         else if (stack.is(ModItems.FURNACE_GENERATOR.get())) {
             FurnaceGeneratorTooltip.addItemTooltip(stack, event.getToolTip());
         }

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "xintech:block/item_container" },
+    "facing=east":  { "model": "xintech:block/item_container", "y": 90 },
+    "facing=south": { "model": "xintech:block/item_container", "y": 180 },
+    "facing=west":  { "model": "xintech:block/item_container", "y": 270 }
+  }
+}

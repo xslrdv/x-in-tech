@@ -432,14 +432,14 @@ public class ModificationMenu extends AbstractContainerMenu {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
                 int slotIndex = l + i * 9 + 9;
-                this.addSlot(createPlayerSlot(playerInventory, slotIndex, 8 + l * 18, 85 + i * 18, Slot.Section.INVENTORY));
+                this.addSlot(createPlayerSlot(playerInventory, slotIndex, 8 + l * 18, 86 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(createPlayerSlot(playerInventory, i, 8 + i * 18, 143, Slot.Section.HOTBAR));
+            this.addSlot(createPlayerSlot(playerInventory, i, 8 + i * 18, 144, Slot.Section.HOTBAR));
         }
     }
 

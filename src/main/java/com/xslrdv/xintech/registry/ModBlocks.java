@@ -3,6 +3,8 @@ package com.xslrdv.xintech.registry;
 import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.FabricatorBlock;
 import com.xslrdv.xintech.block.FurnaceGeneratorBlock;
+import com.xslrdv.xintech.block.ItemClusterBlock;
+import com.xslrdv.xintech.block.ItemContainerBlock;
 
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -31,12 +33,30 @@ public class ModBlocks {
                 .sound(BlockSoundSets.IRON)
         );
 
+    public static final DeferredBlock<Block> ITEM_CONTAINER = 
+        BLOCKS.registerBlock(
+            "item_container",
+            props -> new ItemContainerBlock(props
+                .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
+    public static final DeferredBlock<Block> ITEM_CLUSTER =
+        BLOCKS.registerBlock(
+            "item_cluster",
+            props -> new ItemClusterBlock(props
+                .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
     public static final DeferredBlock<Block> FURNACE_GENERATOR = 
         BLOCKS.registerBlock(
             "furnace_generator",
             props -> new FurnaceGeneratorBlock(props
                 .strength(3.5F, 6.0F)
-                .sound(BlockSoundSets.STONE)
+                .sound(BlockSoundSets.IRON)
                 .noOcclusion())
         );
 

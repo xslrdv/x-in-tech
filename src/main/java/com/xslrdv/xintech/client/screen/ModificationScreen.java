@@ -76,11 +76,11 @@ public class ModificationScreen extends AbstractContainerScreen<ModificationMenu
     public record ModEntry(ItemStack icon, Component name, int count, int maxCount) {}
 
     public ModificationScreen(ModificationMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title, 176, 166);
-        this.titleLabelX = 7;
+        super(menu, playerInventory, title, 176, 168);
+        this.titleLabelX = 8;
         this.titleLabelY = 7;
-        this.inventoryLabelX = 7;
-        this.inventoryLabelY = 74;
+        this.inventoryLabelX = 8;
+        this.inventoryLabelY = 75;
     }
 
     private List<ModEntry> getInstalledModifications() {
