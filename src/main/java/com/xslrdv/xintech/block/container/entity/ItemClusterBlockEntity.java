@@ -1,14 +1,19 @@
-package com.xslrdv.xintech.block.entity;
+package com.xslrdv.xintech.block.container.entity;
 
+import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.menu.ItemClusterMenu;
 import com.xslrdv.xintech.registry.ModBlockEntities;
 import com.xslrdv.xintech.registry.ModDataComponents;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,11 +22,18 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+
 import org.jetbrains.annotations.Nullable;
+import java.util.List;
 
 public class ItemClusterBlockEntity extends BlockEntity implements MenuProvider {
     public static final int MAX_COUNT = 8096;
@@ -112,8 +124,106 @@ public class ItemClusterBlockEntity extends BlockEntity implements MenuProvider 
         }
     };
 
+    private record ClusterSnapshot(ItemStack template, int count) {}
+
+    private final SnapshotJournal<ClusterSnapshot> journal = new SnapshotJournal<>() {
+        @Override
+        protected ClusterSnapshot createSnapshot() {
+            return new ClusterSnapshot(storedTemplate.copy(), storedCount);
+        }
+
+        @Override
+        protected void revertToSnapshot(ClusterSnapshot snapshot) {
+            storedTemplate = snapshot.template();
+            storedCount = snapshot.count();
+        }
+
+        @Override
+        protected void onRootCommit(ClusterSnapshot originalState) {
+            setChanged();
+        }
+    };
+
+
+    private final ResourceHandler<ItemResource> itemHandler = new ResourceHandler<>() {
+        @Override
+        public int size() {
+            return 1;
+        }
+
+        @Override
+        public ItemResource getResource(int index) {
+            if (index != 0 || storedTemplate.isEmpty() || storedCount <= 0) {
+                return ItemResource.EMPTY;
+            }
+            return ItemResource.of(storedTemplate);
+        }
+
+        @Override
+        public long getAmountAsLong(int index) {
+            return index == 0 ? storedCount : 0;
+        }
+
+        @Override
+        public long getCapacityAsLong(int index, ItemResource resource) {
+            return index == 0 ? MAX_COUNT : 0;
+        }
+
+        @Override
+        public boolean isValid(int index, ItemResource resource) {
+            if (index != 0 || resource.isEmpty()) {
+                return false;
+            }
+            return storedTemplate.isEmpty()
+                || storedCount <= 0
+                || resource.matches(storedTemplate);
+        }
+
+        @Override
+        public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            if (!isValid(index, resource) || amount <= 0) {
+                return 0;
+            }
+            int space = MAX_COUNT - storedCount;
+            int toInsert = Math.min(space, amount);
+            if (toInsert <= 0) {
+                return 0;
+            }
+
+            journal.updateSnapshots(transaction);
+            if (storedTemplate.isEmpty() || storedCount <= 0) {
+                storedTemplate = resource.toStack(1);
+            }
+            storedCount += toInsert;
+            return toInsert;
+        }
+
+        @Override
+        public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            if (index != 0 || storedTemplate.isEmpty() || storedCount <= 0 || amount <= 0) {
+                return 0;
+            }
+            if (!resource.matches(storedTemplate)) {
+                return 0;
+            }
+            int toExtract = Math.min(storedCount, amount);
+
+            journal.updateSnapshots(transaction);
+            storedCount -= toExtract;
+            if (storedCount <= 0) {
+                storedCount = 0;
+                storedTemplate = ItemStack.EMPTY;
+            }
+            return toExtract;
+        }
+    };
+
     public ItemClusterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ITEM_CLUSTER.get(), pos, state);
+    }
+
+    public ResourceHandler<ItemResource> getItemHandler() {
+        return this.itemHandler;
     }
 
     public SimpleContainer getContainer() {
@@ -188,6 +298,7 @@ public class ItemClusterBlockEntity extends BlockEntity implements MenuProvider 
         if (customData == null || customData.isEmpty()) {
             this.storedCount = 0;
             this.storedTemplate = ItemStack.EMPTY;
+            setChanged();
             return;
         }
         CompoundTag tag = customData.copyTag();
@@ -197,31 +308,62 @@ public class ItemClusterBlockEntity extends BlockEntity implements MenuProvider 
             this.storedTemplate = ItemStack.EMPTY;
             this.storedCount = 0;
         }
+        setChanged();
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        syncToClient();
+    }
+
+    public void syncToClient() {
+        if (this.level != null && !this.level.isClientSide()) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("stored_count", this.storedCount);
+        if (!this.storedTemplate.isEmpty()) {
+            tag.store("stored_item", ItemStack.CODEC, this.storedTemplate);
+        }
+        return tag;
+    }
+
+    @Nullable
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter components) {
         super.applyImplicitComponents(components);
-        this.storedTemplate = components.getOrDefault(ModDataComponents.CLUSTER_ITEM.get(), ItemStack.EMPTY).copy();
+        ItemContainerContents contents = components.getOrDefault(ModDataComponents.CLUSTER_ITEM.get(), ItemContainerContents.EMPTY);
+        this.storedTemplate = contents.copyOne();
         this.storedCount = Math.clamp(components.getOrDefault(ModDataComponents.CLUSTER_COUNT.get(), 0), 0, MAX_COUNT);
         if (this.storedTemplate.isEmpty() || this.storedCount <= 0) {
             this.storedTemplate = ItemStack.EMPTY;
             this.storedCount = 0;
         }
+        setChanged();
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (!this.storedTemplate.isEmpty() && this.storedCount > 0) {
-            components.set(ModDataComponents.CLUSTER_ITEM.get(), this.storedTemplate.copy());
+            components.set(ModDataComponents.CLUSTER_ITEM.get(), ItemContainerContents.fromItems(List.of(this.storedTemplate.copyWithCount(1))));
             components.set(ModDataComponents.CLUSTER_COUNT.get(), this.storedCount);
         }
     }
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.xintech.item_cluster");
+        return Component.translatable("block." + XInTech.MODID + ".item_cluster");
     }
 
     @Nullable

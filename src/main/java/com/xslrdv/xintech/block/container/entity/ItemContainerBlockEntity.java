@@ -1,5 +1,6 @@
-package com.xslrdv.xintech.block.entity;
+package com.xslrdv.xintech.block.container.entity;
 
+import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.menu.ItemContainerMenu;
 import com.xslrdv.xintech.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -48,7 +49,7 @@ public class ItemContainerBlockEntity extends BlockEntity implements MenuProvide
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.xintech.item_container");
+        return Component.translatable("block." + XInTech.MODID + ".item_container");
     }
 
     @Nullable

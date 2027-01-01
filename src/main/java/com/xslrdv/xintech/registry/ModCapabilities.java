@@ -83,7 +83,13 @@ public class ModCapabilities {
         event.registerBlockEntity(
             Capabilities.Item.BLOCK,
             ModBlockEntities.ITEM_CLUSTER.get(),
-            (be, side) -> VanillaContainerWrapper.of(be.getContainer())
+            (be, side) -> be.getItemHandler()
+        );
+
+        event.registerBlockEntity(
+            Capabilities.Fluid.BLOCK,
+            ModBlockEntities.FLUID_CONTAINER.get(),
+            (be, side) -> be.getFluidHandlerForSide(side)
         );
 
         event.registerBlockEntity(

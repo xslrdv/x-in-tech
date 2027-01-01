@@ -1,10 +1,12 @@
 package com.xslrdv.xintech.registry;
 
 import com.xslrdv.xintech.XInTech;
+import com.xslrdv.xintech.block.container.entity.FluidContainerBlockEntity;
+import com.xslrdv.xintech.block.container.entity.ItemClusterBlockEntity;
+import com.xslrdv.xintech.block.container.entity.ItemContainerBlockEntity;
 import com.xslrdv.xintech.block.entity.FabricatorBlockEntity;
 import com.xslrdv.xintech.block.entity.FurnaceGeneratorBlockEntity;
-import com.xslrdv.xintech.block.entity.ItemClusterBlockEntity;
-import com.xslrdv.xintech.block.entity.ItemContainerBlockEntity;
+import com.xslrdv.xintech.block.transporter.entity.ItemTransporterBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -41,6 +43,24 @@ public class ModBlockEntities {
             () -> new BlockEntityType<>(
                 ItemClusterBlockEntity::new,
                 ModBlocks.ITEM_CLUSTER.get()
+            )
+        );
+
+    public static final Supplier<BlockEntityType<FluidContainerBlockEntity>> FLUID_CONTAINER =
+        BLOCK_ENTITIES.register(
+            "fluid_container",
+            () -> new BlockEntityType<>(
+                FluidContainerBlockEntity::new,
+                ModBlocks.FLUID_CONTAINER.get()
+            )
+        );
+
+    public static final Supplier<BlockEntityType<ItemTransporterBlockEntity>> ITEM_TRANSPORTER =
+        BLOCK_ENTITIES.register(
+            "item_transporter",
+            () -> new BlockEntityType<>(
+                ItemTransporterBlockEntity::new,
+                ModBlocks.ITEM_TRANSPORTER.get()
             )
         );
 

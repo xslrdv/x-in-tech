@@ -6,6 +6,7 @@ import com.xslrdv.xintech.item.ModuleItem;
 import com.xslrdv.xintech.item.FabricatorItem;
 import com.xslrdv.xintech.item.FurnaceGeneratorItem;
 import com.xslrdv.xintech.item.UpgradeItem;
+import com.xslrdv.xintech.item.WrenchItem;
 import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
 import com.xslrdv.xintech.item.EnergyShieldItem;
 
@@ -126,6 +127,20 @@ public class ModItems {
         ITEMS.registerSimpleBlockItem(
             "item_cluster",
             ModBlocks.ITEM_CLUSTER
+        );
+
+    public static final DeferredItem<BlockItem> FLUID_CONTAINER =
+        ITEMS.registerSimpleBlockItem(
+            "fluid_container",
+            ModBlocks.FLUID_CONTAINER
+        );
+
+    public static final DeferredItem<Item> WRENCH = ITEMS.registerItem("wrench", WrenchItem::new);
+
+    public static final DeferredItem<BlockItem> ITEM_TRANSPORTER =
+        ITEMS.registerSimpleBlockItem(
+            "item_transporter",
+            ModBlocks.ITEM_TRANSPORTER
         );
 
     public static final DeferredItem<FurnaceGeneratorItem> FURNACE_GENERATOR =

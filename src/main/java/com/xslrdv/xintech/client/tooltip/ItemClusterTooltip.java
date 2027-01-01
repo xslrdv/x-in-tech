@@ -1,12 +1,13 @@
 package com.xslrdv.xintech.client.tooltip;
 
 import com.xslrdv.xintech.XInTech;
-import com.xslrdv.xintech.block.entity.ItemClusterBlockEntity;
+import com.xslrdv.xintech.block.container.entity.ItemClusterBlockEntity;
 import com.xslrdv.xintech.registry.ModDataComponents;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 
 import java.util.List;
 
@@ -21,7 +22,8 @@ public final class ItemClusterTooltip {
             ).withStyle(ChatFormatting.GRAY)
         );
 
-        ItemStack storedItem = stack.getOrDefault(ModDataComponents.CLUSTER_ITEM.get(), ItemStack.EMPTY);
+        ItemContainerContents contents = stack.getOrDefault(ModDataComponents.CLUSTER_ITEM.get(), ItemContainerContents.EMPTY);
+        ItemStack storedItem = contents.copyOne();
         int storedCount = stack.getOrDefault(ModDataComponents.CLUSTER_COUNT.get(), 0);
 
         if (!storedItem.isEmpty() && storedCount > 0) {

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "xintech:block/modificator"
+    "model": "xintech:block/fluid_container"
   }
 }

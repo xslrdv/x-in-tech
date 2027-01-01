@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "xintech:block/item_container_side",
+    "north": "xintech:block/item_container_front",
+    "south": "xintech:block/item_container_side",
+    "east": "xintech:block/item_container_side",
+    "west": "xintech:block/item_container_side",
+    "up": "xintech:block/item_container_top",
+    "down": "xintech:block/item_container_top"
+  }
+}

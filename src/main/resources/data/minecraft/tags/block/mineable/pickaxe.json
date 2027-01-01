@@ -3,6 +3,10 @@
   "values": [
     "xintech:fabricator",
     "xintech:reinforced_frame",
+    "xintech:item_container",
+    "xintech:item_cluster",
+    "xintech:fluid_container",
+    "xintech:item_transporter",
     "xintech:furnace_generator"
   ]
 }

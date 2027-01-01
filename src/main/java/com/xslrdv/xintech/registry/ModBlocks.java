@@ -3,8 +3,10 @@ package com.xslrdv.xintech.registry;
 import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.FabricatorBlock;
 import com.xslrdv.xintech.block.FurnaceGeneratorBlock;
-import com.xslrdv.xintech.block.ItemClusterBlock;
-import com.xslrdv.xintech.block.ItemContainerBlock;
+import com.xslrdv.xintech.block.container.FluidContainerBlock;
+import com.xslrdv.xintech.block.container.ItemClusterBlock;
+import com.xslrdv.xintech.block.container.ItemContainerBlock;
+import com.xslrdv.xintech.block.transporter.ItemTransporterBlock;
 
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -38,8 +40,7 @@ public class ModBlocks {
             "item_container",
             props -> new ItemContainerBlock(props
                 .strength(3.5F, 6.0F)
-                .sound(BlockSoundSets.IRON)
-                .noOcclusion())
+                .sound(BlockSoundSets.IRON))
         );
 
     public static final DeferredBlock<Block> ITEM_CLUSTER =
@@ -47,6 +48,23 @@ public class ModBlocks {
             "item_cluster",
             props -> new ItemClusterBlock(props
                 .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON))
+        );
+
+    public static final DeferredBlock<Block> FLUID_CONTAINER =
+        BLOCKS.registerBlock(
+            "fluid_container",
+            props -> new FluidContainerBlock(props
+                .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
+    public static final DeferredBlock<Block> ITEM_TRANSPORTER =
+        BLOCKS.registerBlock(
+            "item_transporter",
+            props -> new ItemTransporterBlock(props
+                .strength(3F, 5.0F)
                 .sound(BlockSoundSets.IRON)
                 .noOcclusion())
         );

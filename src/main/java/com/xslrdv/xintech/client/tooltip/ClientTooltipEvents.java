@@ -41,8 +41,17 @@ public final class ClientTooltipEvents {
         else if (stack.is(ModItems.ITEM_CONTAINER.get())) {
             ItemContainerTooltip.addItemTooltip(stack, event.getToolTip());
         }
-        else if (stack.is(ModItems.ITEM_CONTAINER.get())) {
+        else if (stack.is(ModItems.ITEM_CLUSTER.get())) {
             ItemClusterTooltip.addItemTooltip(stack, event.getToolTip());
+        }
+        else if (stack.is(ModItems.FLUID_CONTAINER.get())) {
+            FluidContainerTooltip.addItemTooltip(stack, event.getToolTip());
+        }
+        else if (stack.is(ModItems.WRENCH.get())) {
+            WrenchTooltip.addItemTooltip(stack, event.getToolTip());
+        }
+        else if (stack.is(ModItems.ITEM_TRANSPORTER.get())) {
+            ItemTransporterTooltip.addItemTooltip(stack, event.getToolTip());
         }
         else if (stack.is(ModItems.FURNACE_GENERATOR.get())) {
             FurnaceGeneratorTooltip.addItemTooltip(stack, event.getToolTip());

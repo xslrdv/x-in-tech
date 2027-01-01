@@ -29,6 +29,8 @@ public class ModModelProvider extends ModelProvider {
         ModItems.ENERGY_SHIELD.get(),
         ModItems.ITEM_CONTAINER.get(),
         ModItems.ITEM_CLUSTER.get(),
+        ModItems.FLUID_CONTAINER.get(),
+        ModItems.ITEM_TRANSPORTER.get(),
         ModItems.FURNACE_GENERATOR.get()
     );
 
@@ -36,6 +38,8 @@ public class ModModelProvider extends ModelProvider {
         ModBlocks.FABRICATOR,
         ModBlocks.ITEM_CONTAINER,
         ModBlocks.ITEM_CLUSTER,
+        ModBlocks.FLUID_CONTAINER,
+        ModBlocks.ITEM_TRANSPORTER,
         ModBlocks.FURNACE_GENERATOR
     );
 
@@ -48,7 +52,11 @@ public class ModModelProvider extends ModelProvider {
             if (item instanceof BlockItem || CUSTOM_MODEL_ITEMS.contains(item)) {
                 continue;
             }
-            itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+            if (item == ModItems.WRENCH.get()) {
+                itemModels.generateFlatItem(item, ModelTemplates.FLAT_HANDHELD_ITEM);
+            } else {
+                itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+            }
         }
     }
 

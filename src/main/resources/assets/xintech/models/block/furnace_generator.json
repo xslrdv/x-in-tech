@@ -1,6 +1,5 @@
 {
 	"parent": "minecraft:block/block",
-	"texture_size": [32, 32],
 	"textures": {
 		"0": "xintech:block/furnace_generator",
 		"particle": "xintech:block/furnace_generator"
@@ -17,7 +16,7 @@
 				"south": {"uv": [0, 1.5, 8, 8], "texture": "#0"},
 				"west": {"uv": [0, 1.5, 8, 8], "texture": "#0"},
 				"up": {"uv": [0, 8, 8, 16], "texture": "#0"},
-				"down": {"uv": [0, 0, 8, 8], "texture": "#0"}
+				"down": {"uv": [8, 8, 16, 16], "texture": "#0"}
 			}
 		},
 		{
@@ -25,12 +24,12 @@
 			"to": [5, 16, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 13, 11]},
 			"faces": {
-				"north": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"east": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"south": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"west": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"up": {"uv": [10, 9, 11.5, 10.5], "texture": "#0"},
-				"down": {"uv": [10, 9, 11.5, 10.5], "texture": "#0"}
+				"north": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"south": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"up": {"uv": [9.5, 0, 11, 1.5], "texture": "#0"},
+				"down": {"uv": [9.5, 0, 11, 1.5], "texture": "#0"}
 			}
 		},
 		{
@@ -38,12 +37,12 @@
 			"to": [14, 16, 14],
 			"rotation": {"angle": 0, "axis": "y", "origin": [11, 13, 11]},
 			"faces": {
-				"north": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"east": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"south": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"west": {"uv": [8.5, 9, 10, 10.5], "texture": "#0"},
-				"up": {"uv": [10, 9, 11.5, 10.5], "texture": "#0"},
-				"down": {"uv": [10, 9, 11.5, 10.5], "texture": "#0"}
+				"north": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"east": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"south": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"west": {"uv": [8, 0, 9.5, 1.5], "texture": "#0"},
+				"up": {"uv": [9.5, 0, 11, 1.5], "texture": "#0"},
+				"down": {"uv": [9.5, 0, 11, 1.5], "texture": "#0"}
 			}
 		},
 		{
@@ -51,12 +50,12 @@
 			"to": [6, 15, 7],
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 13, 3]},
 			"faces": {
-				"north": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"east": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"south": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"west": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"up": {"uv": [13.5, 9, 15.5, 11], "texture": "#0"},
-				"down": {"uv": [13.5, 9, 15.5, 11], "texture": "#0"}
+				"north": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"east": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"south": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"west": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"up": {"uv": [13, 0, 15, 2], "texture": "#0"},
+				"down": {"uv": [13, 0, 15, 2], "texture": "#0"}
 			}
 		},
 		{
@@ -64,12 +63,12 @@
 			"to": [14, 15, 7],
 			"rotation": {"angle": 0, "axis": "y", "origin": [10, 13, 3]},
 			"faces": {
-				"north": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"east": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"south": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"west": {"uv": [11.5, 9, 13.5, 10], "texture": "#0"},
-				"up": {"uv": [13.5, 9, 15.5, 11], "texture": "#0"},
-				"down": {"uv": [13.5, 9, 15.5, 11], "texture": "#0"}
+				"north": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"east": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"south": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"west": {"uv": [11, 0, 13, 1], "texture": "#0"},
+				"up": {"uv": [13, 0, 15, 2], "texture": "#0"},
+				"down": {"uv": [13, 0, 15, 2], "texture": "#0"}
 			}
 		}
 	]

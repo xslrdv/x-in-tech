@@ -8,9 +8,9 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.resources.Identifier;
@@ -53,15 +53,20 @@ public class ModDataComponents {
                     .persistent(Identifier.CODEC.listOf())
                     .networkSynchronized(Identifier.STREAM_CODEC.apply(ByteBufCodecs.list())));
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemStack>> CLUSTER_ITEM =
+   public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> CLUSTER_ITEM =
         DATA_COMPONENTS.registerComponentType("cluster_item", builder -> builder
-            .persistent(ItemStack.CODEC)
-            .networkSynchronized(ItemStack.STREAM_CODEC));
+            .persistent(ItemContainerContents.CODEC)
+            .networkSynchronized(ItemContainerContents.STREAM_CODEC));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CLUSTER_COUNT =
         DATA_COMPONENTS.registerComponentType("cluster_count", builder -> builder
             .persistent(Codec.INT)
             .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> STORED_FLUID =
+        DATA_COMPONENTS.registerComponentType("stored_fluid", builder -> builder
+            .persistent(SimpleFluidContent.CODEC)
+            .networkSynchronized(SimpleFluidContent.STREAM_CODEC));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> FURNACE_GENERATOR_INVENTORY =
         DATA_COMPONENTS.registerComponentType("furnace_generator_inventory", builder -> builder

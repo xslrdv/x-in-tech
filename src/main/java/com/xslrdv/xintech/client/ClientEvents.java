@@ -2,13 +2,16 @@ package com.xslrdv.xintech.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.xslrdv.xintech.XInTech;
+import com.xslrdv.xintech.block.container.entity.ItemClusterBlockEntity;
 import com.xslrdv.xintech.client.hud.ClientHud;
+import com.xslrdv.xintech.client.renderer.ItemClusterBlockEntityRenderer;
+import com.xslrdv.xintech.client.renderer.ItemClusterRenderState;
 import com.xslrdv.xintech.client.screen.EfficiencyScreen;
-import com.xslrdv.xintech.client.screen.ModeScreen;
 import com.xslrdv.xintech.client.screen.FabricatorScreen;
 import com.xslrdv.xintech.client.screen.FurnaceGeneratorScreen;
 import com.xslrdv.xintech.client.screen.ItemClusterScreen;
 import com.xslrdv.xintech.client.screen.ItemContainerScreen;
+import com.xslrdv.xintech.client.screen.ModeScreen;
 import com.xslrdv.xintech.client.screen.ModificationScreen;
 import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
 import com.xslrdv.xintech.menu.FabricatorMenu;
@@ -17,12 +20,15 @@ import com.xslrdv.xintech.menu.ItemClusterMenu;
 import com.xslrdv.xintech.menu.ItemContainerMenu;
 import com.xslrdv.xintech.menu.ModificationMenu;
 import com.xslrdv.xintech.network.OpenModificationPayload;
+import com.xslrdv.xintech.registry.ModBlockEntities;
 import com.xslrdv.xintech.registry.ModMenus;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.Zone;
@@ -31,10 +37,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 
 @EventBusSubscriber(modid = XInTech.MODID, value = Dist.CLIENT)
 public class ClientEvents {
@@ -78,6 +84,15 @@ public class ClientEvents {
                 ModMenus.FURNACE_GENERATOR.getId(),
                 (MenuScreens.ScreenConstructor<FurnaceGeneratorMenu, FurnaceGeneratorScreen>)
                     FurnaceGeneratorScreen::new
+            );
+        });
+
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+            BlockEntityRendererProvider<ItemClusterBlockEntity, ItemClusterRenderState> provider =
+                ItemClusterBlockEntityRenderer::new;
+            helper.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlockEntities.ITEM_CLUSTER.get()),
+                provider
             );
         });
     }
