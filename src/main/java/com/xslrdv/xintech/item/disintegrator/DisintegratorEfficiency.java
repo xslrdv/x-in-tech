@@ -13,10 +13,10 @@ import io.netty.buffer.ByteBuf;
 import java.util.function.IntFunction;
 
 public enum DisintegratorEfficiency implements StringRepresentable {
-    OFF(0, "off", 0.0F, "0", 0),       // off, nothing to break
-    SLOW(1, "slow", 8.0F, "8", 0),     // how in Diamond (8)
-    NORMAL(2, "normal", 160.0F, "20", 1), // x20 compare to Diamond (8 * 20)
-    FAST(3, "fast", 600.0F, "100", 2); // x100 compare to Diamond (8 * 75)
+    OFF(0, "off", 0.0F, 0), // off, nothing to break
+    SLOW(1, "slow", 8.0F, 0), // how in Diamond (8)
+    NORMAL(2, "normal", 160.0F, 1), // x20 compare to Diamond (8 * 20)
+    FAST(3, "fast", 600.0F, 2); // x100 compare to Diamond (8 * 75)
 
     public static final int COLOR = 0xFF55FFFF; // turquoise (diamond)
 
@@ -30,30 +30,23 @@ public enum DisintegratorEfficiency implements StringRepresentable {
     private final int id;
     private final String name;
     private final float miningEfficiency;
-    private final String multiplier;
     private final int requiredModules;
 
-    DisintegratorEfficiency(int id, String name, float miningEfficiency, String multiplier, int requiredModules) {
+    DisintegratorEfficiency(int id, String name, float miningEfficiency, int requiredModules) {
         this.id = id;
         this.name = name;
         this.miningEfficiency = miningEfficiency;
-        this.multiplier = multiplier;
         this.requiredModules = requiredModules;
     }
 
-
     public int getId() { return id; }
     public int getColor() { return COLOR; }
-    
+
     public float getMiningEfficiency() { return miningEfficiency; }
     public int getRequiredModules() { return requiredModules; }
 
     public Component getDisplayName() {
         return Component.translatable("efficiency." + XInTech.MODID + "." + name);
-    }
-
-    public Component getMultiplierDisplayName() {
-        return getDisplayName().copy().append(" x" + multiplier);
     }
 
     public DisintegratorEfficiency next(int installedModules) {

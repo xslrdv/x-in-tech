@@ -27,12 +27,14 @@ public final class EnergyContainerTooltip {
         int stored = stack.getOrDefault(ModDataComponents.STORED_ENERGY.get(), 0);
         int capacity = EnergyContainerBlockEntity.CAPACITY;
 
-        Component line = Component.empty()
-            .append(Component.translatable("tooltip." + XInTech.MODID + ".energy_title").withStyle(TooltipColors.ENERGY))
-            .append(Component.literal(": " + AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
+        Component energyValue = Component.empty()
+            .append(Component.literal(AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
             .append(Component.literal(" / " + AmountFormatter.formatEnergy(capacity)).withStyle(TooltipColors.MUTED));
 
-        tooltip.add(line);
+        tooltip.add(
+            Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", energyValue)
+                .withStyle(TooltipColors.ENERGY)
+        );
     }
 
     // Tooltip for energy bars in GUI EnergyContainerScreen

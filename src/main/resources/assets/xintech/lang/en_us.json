@@ -38,6 +38,7 @@
   "tooltip.xintech.fluid_title": "Fluid",
   "tooltip.xintech.stored_fluid": "%s: %s",
   "tooltip.xintech.item_title": "Item",
+  "tooltip.xintech.stored_item.stored": "%s: %s",
 
   "fluid.minecraft.milk": "Milk",
 
@@ -126,7 +127,6 @@
   "item.xintech.item_cluster": "Item Cluster",
   "block.xintech.item_cluster": "Item Cluster",
   "tooltip.xintech.item_cluster.desc": "Stores massive amounts of a single item.",
-  "tooltip.xintech.item_cluster.stored": "%s: %s",
 
   "item.xintech.fluid_container": "Fluid Container",
   "block.xintech.fluid_container": "Fluid Container",

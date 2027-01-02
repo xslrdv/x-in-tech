@@ -32,19 +32,24 @@ public final class FluidContainerTooltip {
         if (!fluid.isEmpty()) {
             ChatFormatting color = TooltipColors.forFluid(fluid);
 
-            Component line = Component.empty()
-                .append(fluid.getHoverName().copy().withStyle(color))
-                .append(Component.literal(": " + AmountFormatter.format(fluid.getAmount())).withStyle(color))
+            Component name = fluid.getHoverName().copy().withStyle(color);
+            Component value = Component.empty()
+                .append(Component.literal(AmountFormatter.format(fluid.getAmount())).withStyle(color))
                 .append(Component.literal(" / " + AmountFormatter.formatFluid(FluidContainerBlockEntity.CAPACITY)).withStyle(TooltipColors.MUTED));
 
-            tooltip.add(line);
+            tooltip.add(
+                Component.translatable("tooltip." + XInTech.MODID + ".stored_fluid", name, value)
+                    .withStyle(color)
+            );
         } else {
-            String formatted = AmountFormatter.formatFluid(0, FluidContainerBlockEntity.CAPACITY);
+            Component name = Component.translatable("tooltip." + XInTech.MODID + ".fluid_title")
+                .withStyle(TooltipColors.MUTED);
+            Component value = Component.empty()
+                .append(Component.literal(AmountFormatter.format(0)).withStyle(TooltipColors.MUTED))
+                .append(Component.literal(" / " + AmountFormatter.formatFluid(FluidContainerBlockEntity.CAPACITY)).withStyle(TooltipColors.MUTED));
 
             tooltip.add(
-                Component.empty()
-                    .append(Component.translatable("tooltip." + XInTech.MODID + ".fluid_title"))
-                    .append(Component.literal(": " + formatted))
+                Component.translatable("tooltip." + XInTech.MODID + ".stored_fluid", name, value)
                     .withStyle(TooltipColors.MUTED)
             );
         }

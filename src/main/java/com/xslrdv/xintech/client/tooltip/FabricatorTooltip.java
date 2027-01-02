@@ -35,12 +35,14 @@ public final class FabricatorTooltip {
         int stored = FabricatorItem.getStoredEnergy(stack);
         int capacity = FabricatorItem.getCapacity(stack);
 
-        Component energyLine = Component.empty()
-            .append(Component.translatable("tooltip." + XInTech.MODID + ".energy_title").withStyle(TooltipColors.ENERGY))
-            .append(Component.literal(": " + AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
+        Component energyValue = Component.empty()
+            .append(Component.literal(AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
             .append(Component.literal(" / " + AmountFormatter.formatEnergy(capacity)).withStyle(TooltipColors.MUTED));
 
-        tooltip.add(energyLine);
+        tooltip.add(
+            Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", energyValue)
+                .withStyle(TooltipColors.ENERGY)
+        );
 
         // Upgrades (only if any are installed)
         ItemContainerContents contents = stack.getOrDefault(

@@ -63,8 +63,8 @@ public class EfficiencyScreen extends Screen {
             boolean unlocked = VALUES[i].getRequiredModules() <= this.installedModules;
             this.unlockedCache[i] = unlocked;
             this.labelCache[i] = unlocked
-                    ? VALUES[i].getMultiplierDisplayName()
-                    : Component.literal("🔒 ").append(VALUES[i].getMultiplierDisplayName());
+                    ? VALUES[i].getDisplayName()
+                    : Component.literal("🔒 ").append(VALUES[i].getDisplayName());
         }
     }
 

@@ -7,6 +7,7 @@ import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
 import com.xslrdv.xintech.item.disintegrator.DisintegratorMode;
 import com.xslrdv.xintech.registry.ModItems;
 import com.xslrdv.xintech.util.AmountFormatter;
+import com.xslrdv.xintech.util.TooltipColors;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -41,26 +42,32 @@ public final class DisintegratorTooltip {
         // Efficiency
         DisintegratorEfficiency efficiency = DisintegratorItem.getEfficiency(stack);
         customLines.add(
-            Component.translatable("tooltip." + XInTech.MODID + ".efficiency", efficiency.getMultiplierDisplayName())
+            Component.translatable("tooltip." + XInTech.MODID + ".efficiency", efficiency.getDisplayName())
                 .withStyle(ChatFormatting.AQUA)
         );
 
-        // Energy (RED)
+        // Energy
         int stored = DisintegratorItem.getStoredEnergy(stack);
         int capacity = DisintegratorItem.getCapacity(stack);
+        Component energyValue = Component.empty()
+            .append(Component.literal(AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
+            .append(Component.literal(" / " + AmountFormatter.formatEnergy(capacity)).withStyle(TooltipColors.MUTED));
+
         customLines.add(
-            Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", AmountFormatter.formatEnergy(stored, capacity))
-                .withStyle(ChatFormatting.RED)
+            Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", energyValue)
+                .withStyle(TooltipColors.ENERGY)
         );
 
         // Durability
         int maxDamage = stack.getMaxDamage();
         int remainingDurability = Math.max(0, maxDamage - stack.getDamageValue());
+        Component durabilityValue = Component.empty()
+            .append(Component.literal(String.valueOf(remainingDurability)).withStyle(ChatFormatting.GREEN))
+            .append(Component.literal(" / " + maxDamage).withStyle(TooltipColors.MUTED));
+
         customLines.add(
-            Component.translatable(
-                "tooltip." + XInTech.MODID + ".durability",
-                remainingDurability + "/" + maxDamage
-            ).withStyle(ChatFormatting.GREEN)
+            Component.translatable("tooltip." + XInTech.MODID + ".durability", durabilityValue)
+                .withStyle(ChatFormatting.GREEN)
         );
 
         // Modules (only if any are installed)
@@ -117,7 +124,6 @@ public final class DisintegratorTooltip {
         int insertIndex = Math.min(1, tooltip.size());
         tooltip.addAll(insertIndex, customLines);
     }
-
 
     private static void addModuleToTooltip(ItemStack stack, List<Component> modules, Item moduleItem, int maxCount) {
         int count = Math.clamp(DisintegratorItem.getInstalledModuleCount(stack, moduleItem), 0, maxCount);

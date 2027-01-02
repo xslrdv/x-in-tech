@@ -29,7 +29,7 @@ public class DisintegratorHud implements IHudBlock {
                 0xFFFFAA00 // orange (gold)
             ),
             new HudLine(
-                Component.translatable("tooltip." + XInTech.MODID + ".efficiency", efficiency.getMultiplierDisplayName()),
+                Component.translatable("tooltip." + XInTech.MODID + ".efficiency", efficiency.getDisplayName()),
                 0xFF55FFFF // turquoise (diamond)
             )
         );

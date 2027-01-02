@@ -5,6 +5,7 @@ import com.xslrdv.xintech.client.ClientEvents;
 import com.xslrdv.xintech.item.EnergyShieldItem;
 import com.xslrdv.xintech.registry.ModItems;
 import com.xslrdv.xintech.util.AmountFormatter;
+import com.xslrdv.xintech.util.TooltipColors;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -28,23 +29,28 @@ public final class EnergyShieldTooltip {
                 .withStyle(ChatFormatting.GRAY)
         );
 
+        // Energy
         int stored = EnergyShieldItem.getStoredEnergy(stack);
         int capacity = EnergyShieldItem.getCapacity(stack);
+        Component energyValue = Component.empty()
+            .append(Component.literal(AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
+            .append(Component.literal(" / " + AmountFormatter.formatEnergy(capacity)).withStyle(TooltipColors.MUTED));
+
         customLines.add(
-            Component.translatable(
-                "tooltip." + XInTech.MODID + ".stored_energy",
-                AmountFormatter.formatEnergy(stored, capacity)
-            ).withStyle(ChatFormatting.RED)
+            Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", energyValue)
+                .withStyle(TooltipColors.ENERGY)
         );
 
         // Durability
         int maxDamage = stack.getMaxDamage();
         int remainingDurability = Math.max(0, maxDamage - stack.getDamageValue());
+        Component durabilityValue = Component.empty()
+            .append(Component.literal(String.valueOf(remainingDurability)).withStyle(ChatFormatting.GREEN))
+            .append(Component.literal(" / " + maxDamage).withStyle(TooltipColors.MUTED));
+
         customLines.add(
-            Component.translatable(
-                "tooltip." + XInTech.MODID + ".durability",
-                remainingDurability + "/" + maxDamage
-            ).withStyle(ChatFormatting.GREEN)
+            Component.translatable("tooltip." + XInTech.MODID + ".durability", durabilityValue)
+                .withStyle(ChatFormatting.GREEN)
         );
 
         List<Component> modules = new ArrayList<>();

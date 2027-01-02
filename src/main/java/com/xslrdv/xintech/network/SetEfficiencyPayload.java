@@ -39,7 +39,7 @@ public record SetEfficiencyPayload(DisintegratorEfficiency efficiency) implement
                 player.sendOverlayMessage(
                     Component.translatable(
                         "tooltip." + XInTech.MODID + ".efficiency",
-                        appliedEfficiency.getMultiplierDisplayName()
+                        appliedEfficiency.getDisplayName()
                     )
                 );
             }
