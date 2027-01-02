@@ -1,6 +1,8 @@
 package com.xslrdv.xintech.item;
 
 import com.xslrdv.xintech.registry.ModDataComponents;
+import com.xslrdv.xintech.util.TooltipColors;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -70,6 +72,6 @@ public class EnergyCellItem extends Item {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return 0xFF3333; // red color for scale on item
+        return TooltipColors.ENERGY_BAR;
     }
 }

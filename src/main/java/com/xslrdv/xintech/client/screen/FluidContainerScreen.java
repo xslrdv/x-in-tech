@@ -1,22 +1,17 @@
 package com.xslrdv.xintech.client.screen;
 
 import com.xslrdv.xintech.XInTech;
+import com.xslrdv.xintech.client.tooltip.FluidContainerTooltip;
 import com.xslrdv.xintech.menu.FluidContainerMenu;
-import com.xslrdv.xintech.util.AmountFormatter;
+import com.xslrdv.xintech.util.TooltipColors;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidStack;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class FluidContainerScreen extends AbstractContainerScreen<FluidContainerMenu> {
     private static final Identifier TEXTURE =
@@ -54,7 +49,7 @@ public class FluidContainerScreen extends AbstractContainerScreen<FluidContainer
             int filledHeight = Math.max(1, (int) ((long) amount * TANK_HEIGHT / capacity));
             int fillX = this.leftPos + TANK_X;
             int fillY = this.topPos + TANK_Y + (TANK_HEIGHT - filledHeight);
-            int color = getFluidRenderColor(fluid);
+            int color = TooltipColors.forFluidRender(fluid);
 
             graphics.fill(
                 fillX,
@@ -77,56 +72,16 @@ public class FluidContainerScreen extends AbstractContainerScreen<FluidContainer
             int mouseY = graphics.mouseY();
 
             if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
-                List<Component> tooltip = new ArrayList<>();
-                FluidStack fluid = this.menu.getFluid();
-                int amount = this.menu.getFluidAmount();
-                int capacity = this.menu.getFluidCapacity();
-
-                if (!fluid.isEmpty() && amount > 0) {
-                    ChatFormatting color = getFluidChatColor(fluid);
-                    tooltip.add(fluid.getHoverName().copy().withStyle(color));
-                    tooltip.add(
-                        Component.literal(AmountFormatter.formatFluid(amount, capacity))
-                            .withStyle(ChatFormatting.GRAY)
-                    );
-                } else {
-                    tooltip.add(
-                        Component.translatable("tooltip." + XInTech.MODID + ".fluid_title")
-                            .withStyle(ChatFormatting.WHITE)
-                    );
-                    tooltip.add(
-                        Component.translatable(
-                            "tooltip." + XInTech.MODID + ".capacity",
-                            AmountFormatter.formatFluid(capacity)
-                        ).withStyle(ChatFormatting.GRAY)
-                    );
-                }
-
-                graphics.setComponentTooltipForNextFrame(this.font, tooltip, mouseX, mouseY);
+                FluidContainerTooltip.renderFluidTankTooltip(
+                    graphics,
+                    this.font,
+                    this.menu.getFluid(),
+                    this.menu.getFluidAmount(),
+                    this.menu.getFluidCapacity(),
+                    mouseX,
+                    mouseY
+                );
             }
         }
-    }
-
-    private static int getFluidRenderColor(FluidStack fluid) {
-        if (fluid.is(Fluids.WATER)) {
-            return 0xCC3F76E4;
-        }
-        if (fluid.is(Fluids.LAVA)) {
-            return 0xE6D95B16;
-        }
-        if (fluid.is(NeoForgeMod.MILK.get())) {
-            return 0xE6F5F5F5;
-        }
-        return 0xCCE0E0E0;
-    }
-
-    private static ChatFormatting getFluidChatColor(FluidStack fluid) {
-        if (fluid.is(Fluids.WATER)) {
-            return ChatFormatting.BLUE;
-        }
-        if (fluid.is(Fluids.LAVA)) {
-            return ChatFormatting.GOLD;
-        }
-        return ChatFormatting.WHITE;
     }
 }

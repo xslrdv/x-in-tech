@@ -3,6 +3,7 @@ package com.xslrdv.xintech.registry;
 import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.FabricatorBlock;
 import com.xslrdv.xintech.block.FurnaceGeneratorBlock;
+import com.xslrdv.xintech.block.container.EnergyContainerBlock;
 import com.xslrdv.xintech.block.container.FluidContainerBlock;
 import com.xslrdv.xintech.block.container.ItemClusterBlock;
 import com.xslrdv.xintech.block.container.ItemContainerBlock;
@@ -57,6 +58,15 @@ public class ModBlocks {
         BLOCKS.registerBlock(
             "fluid_container",
             props -> new FluidContainerBlock(props
+                .strength(3.5F, 6.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
+    public static final DeferredBlock<Block> ENERGY_CONTAINER =
+        BLOCKS.registerBlock(
+            "energy_container",
+            props -> new EnergyContainerBlock(props
                 .strength(3.5F, 6.0F)
                 .sound(BlockSoundSets.IRON)
                 .noOcclusion())

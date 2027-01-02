@@ -102,12 +102,14 @@ public class ItemClusterScreen extends AbstractContainerScreen<ItemClusterMenu> 
 
         String storedText = String.valueOf(stored);
         String maxText = " / " + this.menu.getMaxCount();
-        int totalWidth = this.font.width(storedText) + this.font.width(maxText);
-        int textX = this.leftPos + (this.imageWidth - totalWidth) / 2;
+        int storedWidth = this.font.width(storedText);
+
+        int centerX = this.leftPos + this.imageWidth / 2;
+        int storedX = centerX - storedWidth / 2;
         int textY = this.topPos + 53;
 
-        graphics.text(this.font, storedText, textX, textY, 0xFFFFFFFF, true);
-        graphics.text(this.font, maxText, textX + this.font.width(storedText), textY, 0xFF737373, false);
+        graphics.text(this.font, storedText, storedX, textY, 0xFFFFFFFF, true);
+        graphics.text(this.font, maxText, storedX + storedWidth, textY, 0xFF737373, false);
 
         super.extractContents(graphics);
     }

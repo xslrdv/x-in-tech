@@ -2,10 +2,12 @@ package com.xslrdv.xintech.registry;
 
 import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.item.EnergyCellItem;
+import com.xslrdv.xintech.item.EnergyContainerItem;
 import com.xslrdv.xintech.item.ModuleItem;
 import com.xslrdv.xintech.item.FabricatorItem;
 import com.xslrdv.xintech.item.FluidContainerItem;
 import com.xslrdv.xintech.item.FurnaceGeneratorItem;
+import com.xslrdv.xintech.item.ItemClusterItem;
 import com.xslrdv.xintech.item.UpgradeItem;
 import com.xslrdv.xintech.item.WrenchItem;
 import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
@@ -124,16 +126,22 @@ public class ModItems {
             ModBlocks.ITEM_CONTAINER
         );
 
-    public static final DeferredItem<BlockItem> ITEM_CLUSTER =
-        ITEMS.registerSimpleBlockItem(
+    public static final DeferredItem<ItemClusterItem> ITEM_CLUSTER =
+        ITEMS.registerItem(
             "item_cluster",
-            ModBlocks.ITEM_CLUSTER
+            props -> new ItemClusterItem(ModBlocks.ITEM_CLUSTER.get(), props)
         );
 
     public static final DeferredItem<FluidContainerItem> FLUID_CONTAINER =
         ITEMS.registerItem(
             "fluid_container",
             props -> new FluidContainerItem(ModBlocks.FLUID_CONTAINER.get(), props)
+        );
+
+    public static final DeferredItem<EnergyContainerItem> ENERGY_CONTAINER =
+        ITEMS.registerItem(
+            "energy_container",
+            props -> new EnergyContainerItem(ModBlocks.ENERGY_CONTAINER.get(), props)
         );
 
     public static final DeferredItem<Item> WRENCH = ITEMS.registerItem("wrench", WrenchItem::new);

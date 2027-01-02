@@ -94,6 +94,12 @@ public class ModCapabilities {
 
         event.registerBlockEntity(
             Capabilities.Energy.BLOCK,
+            ModBlockEntities.ENERGY_CONTAINER.get(),
+            (be, side) -> be.getEnergyHandlerForSide(side)
+        );
+
+        event.registerBlockEntity(
+            Capabilities.Energy.BLOCK,
             ModBlockEntities.FURNACE_GENERATOR.get(),
             (be, side) -> be.getEnergyHandlerForSide(side)
         );

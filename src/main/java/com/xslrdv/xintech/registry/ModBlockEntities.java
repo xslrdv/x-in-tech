@@ -1,6 +1,7 @@
 package com.xslrdv.xintech.registry;
 
 import com.xslrdv.xintech.XInTech;
+import com.xslrdv.xintech.block.container.entity.EnergyContainerBlockEntity;
 import com.xslrdv.xintech.block.container.entity.FluidContainerBlockEntity;
 import com.xslrdv.xintech.block.container.entity.ItemClusterBlockEntity;
 import com.xslrdv.xintech.block.container.entity.ItemContainerBlockEntity;
@@ -54,6 +55,15 @@ public class ModBlockEntities {
             () -> new BlockEntityType<>(
                 FluidContainerBlockEntity::new,
                 ModBlocks.FLUID_CONTAINER.get()
+            )
+        );
+
+    public static final Supplier<BlockEntityType<EnergyContainerBlockEntity>> ENERGY_CONTAINER =
+        BLOCK_ENTITIES.register(
+            "energy_container",
+            () -> new BlockEntityType<>(
+                EnergyContainerBlockEntity::new,
+                ModBlocks.ENERGY_CONTAINER.get()
             )
         );
 

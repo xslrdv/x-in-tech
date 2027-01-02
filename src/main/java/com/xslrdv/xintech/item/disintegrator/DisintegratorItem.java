@@ -34,6 +34,7 @@ import java.util.function.Consumer;
 import com.xslrdv.xintech.registry.ModDataComponents;
 import com.xslrdv.xintech.registry.ModItems;
 import com.xslrdv.xintech.registry.ModSounds;
+import com.xslrdv.xintech.util.TooltipColors;
 
 public class DisintegratorItem extends Item {
 
@@ -202,9 +203,9 @@ public class DisintegratorItem extends Item {
         return super.getBarWidth(stack);
     }
 
-     @Override
+    @Override
     public int getBarColor(ItemStack stack) {
-        return getStoredEnergy(stack) > 0 ? 0xFF0000 : 0x00FF00;
+        return getStoredEnergy(stack) > 0 ? TooltipColors.ENERGY_BAR : TooltipColors.DURABILITY_BAR;
     }
     //#endregion
 

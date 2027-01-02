@@ -3,6 +3,7 @@ package com.xslrdv.xintech.client.tooltip;
 import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.item.ModuleItem;
 import com.xslrdv.xintech.util.AmountFormatter;
+import com.xslrdv.xintech.util.TooltipColors;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
@@ -26,9 +27,10 @@ public final class ModificationTooltip {
             int mouseY
     ) {
         Component title = Component.translatable("tooltip." + XInTech.MODID + ".energy_title")
-            .withStyle(ChatFormatting.WHITE);
-        Component amount = Component.literal(AmountFormatter.formatEnergy(energy, maxEnergy))
-            .withStyle(ChatFormatting.GRAY);
+            .withStyle(TooltipColors.ENERGY);
+        Component amount = Component.empty()
+            .append(Component.literal(AmountFormatter.format(energy)).withStyle(TooltipColors.ENERGY))
+            .append(Component.literal(" / " + AmountFormatter.formatEnergy(maxEnergy)).withStyle(TooltipColors.MUTED));
 
         graphics.setComponentTooltipForNextFrame(font, List.of(title, amount), mouseX, mouseY);
     }
@@ -57,7 +59,7 @@ public final class ModificationTooltip {
 
         tooltip.add(
             Component.translatable(module.getItem().getDescriptionId() + ".desc")
-                .withStyle(ChatFormatting.GRAY)
+                .withStyle(TooltipColors.MUTED)
         );
 
         tooltip.add(

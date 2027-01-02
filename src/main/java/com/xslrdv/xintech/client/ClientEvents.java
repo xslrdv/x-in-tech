@@ -11,6 +11,7 @@ import com.xslrdv.xintech.client.renderer.FluidContainerSpecialRenderer;
 import com.xslrdv.xintech.client.renderer.ItemClusterBlockEntityRenderer;
 import com.xslrdv.xintech.client.renderer.ItemClusterRenderState;
 import com.xslrdv.xintech.client.screen.EfficiencyScreen;
+import com.xslrdv.xintech.client.screen.EnergyContainerScreen;
 import com.xslrdv.xintech.client.screen.FabricatorScreen;
 import com.xslrdv.xintech.client.screen.FluidContainerScreen;
 import com.xslrdv.xintech.client.screen.FurnaceGeneratorScreen;
@@ -19,6 +20,7 @@ import com.xslrdv.xintech.client.screen.ItemContainerScreen;
 import com.xslrdv.xintech.client.screen.ModeScreen;
 import com.xslrdv.xintech.client.screen.ModificationScreen;
 import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
+import com.xslrdv.xintech.menu.EnergyContainerMenu;
 import com.xslrdv.xintech.menu.FabricatorMenu;
 import com.xslrdv.xintech.menu.FluidContainerMenu;
 import com.xslrdv.xintech.menu.FurnaceGeneratorMenu;
@@ -90,6 +92,11 @@ public class ClientEvents {
                 ModMenus.FLUID_CONTAINER.getId(),
                 (MenuScreens.ScreenConstructor<FluidContainerMenu, FluidContainerScreen>)
                     FluidContainerScreen::new
+            );
+            helper.register(
+                ModMenus.ENERGY_CONTAINER.getId(),
+                (MenuScreens.ScreenConstructor<EnergyContainerMenu, EnergyContainerScreen>)
+                    EnergyContainerScreen::new
             );
             helper.register(
                 ModMenus.FURNACE_GENERATOR.getId(),

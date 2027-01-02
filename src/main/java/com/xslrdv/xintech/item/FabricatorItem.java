@@ -5,6 +5,7 @@ import java.util.List;
 import com.xslrdv.xintech.block.entity.FabricatorBlockEntity;
 import com.xslrdv.xintech.registry.ModDataComponents;
 import com.xslrdv.xintech.registry.ModItems;
+import com.xslrdv.xintech.util.TooltipColors;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -66,6 +67,6 @@ public class FabricatorItem extends BlockItem {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return 0xFF3333;
+        return TooltipColors.ENERGY_BAR;
     }
 }

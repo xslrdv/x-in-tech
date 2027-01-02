@@ -47,6 +47,9 @@ public final class ClientTooltipEvents {
         else if (stack.is(ModItems.FLUID_CONTAINER.get())) {
             FluidContainerTooltip.addItemTooltip(stack, event.getToolTip());
         }
+        else if (stack.is(ModItems.ENERGY_CONTAINER.get())) {
+            EnergyContainerTooltip.addItemTooltip(stack, event.getToolTip());
+        }
         else if (stack.is(ModItems.WRENCH.get())) {
             WrenchTooltip.addItemTooltip(stack, event.getToolTip());
         }

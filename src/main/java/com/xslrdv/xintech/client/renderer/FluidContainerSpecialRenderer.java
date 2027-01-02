@@ -2,12 +2,14 @@ package com.xslrdv.xintech.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
+import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.container.entity.FluidContainerBlockEntity;
 import com.xslrdv.xintech.registry.ModDataComponents;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -21,6 +23,9 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.Consumer;
 
 public class FluidContainerSpecialRenderer implements SpecialModelRenderer<FluidStack> {
+
+    private static final Identifier WHITE_TEXTURE =
+        Identifier.fromNamespaceAndPath(XInTech.MODID, "textures/misc/white.png");
 
     private static final float MIN_X = 4.02F / 16.0F;
     private static final float MAX_X = 11.98F / 16.0F;
@@ -66,12 +71,16 @@ public class FluidContainerSpecialRenderer implements SpecialModelRenderer<Fluid
         int b = argb & 0xFF;
         int fluidLight = fluid.is(Fluids.LAVA) ? 0x00F000F0 : light;
 
-        submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.debugFilledBox(), (pose, consumer) -> {
-            Matrix4f mat = pose.pose();
-            FluidContainerBlockEntityRenderer.drawFluidBox(
-                consumer, mat, MIN_X, MIN_Y, MIN_Z, MAX_X, topY, MAX_Z, r, g, b, a, fluidLight
-            );
-        });
+        submitNodeCollector.submitCustomGeometry(
+            poseStack,
+            RenderTypes.entityTranslucent(WHITE_TEXTURE),
+            (pose, consumer) -> {
+                Matrix4f mat = pose.pose();
+                FluidContainerBlockEntityRenderer.drawFluidBox(
+                    consumer, mat, MIN_X, MIN_Y, MIN_Z, MAX_X, topY, MAX_Z, r, g, b, a, fluidLight
+                );
+            }
+        );
     }
 
     @Override

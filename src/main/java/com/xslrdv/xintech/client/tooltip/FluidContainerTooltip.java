@@ -4,11 +4,13 @@ import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.container.entity.FluidContainerBlockEntity;
 import com.xslrdv.xintech.registry.ModDataComponents;
 import com.xslrdv.xintech.util.AmountFormatter;
+import com.xslrdv.xintech.util.TooltipColors;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
@@ -17,40 +19,64 @@ import java.util.List;
 public final class FluidContainerTooltip {
     private FluidContainerTooltip() {}
 
+    // Tooltip in Inventory, item/block
     public static void addItemTooltip(ItemStack stack, List<Component> tooltip) {
         tooltip.add(
             Component.translatable("tooltip." + XInTech.MODID + ".fluid_container.desc")
-                .withStyle(ChatFormatting.GRAY)
+                .withStyle(TooltipColors.MUTED)
         );
 
         SimpleFluidContent content = stack.getOrDefault(ModDataComponents.STORED_FLUID.get(), SimpleFluidContent.EMPTY);
         FluidStack fluid = content.copy();
 
-    if (!fluid.isEmpty()) {
-        ChatFormatting color = getFluidColor(fluid);
-        String formatted = AmountFormatter.formatFluid(fluid.getAmount(), FluidContainerBlockEntity.CAPACITY);
+        if (!fluid.isEmpty()) {
+            ChatFormatting color = TooltipColors.forFluid(fluid);
 
-        int splitIndex = formatted.indexOf(" / ");
-        String amountPart = splitIndex != -1 ? formatted.substring(0, splitIndex) : formatted;
-        String restPart = splitIndex != -1 ? formatted.substring(splitIndex) : "";
+            Component line = Component.empty()
+                .append(fluid.getHoverName().copy().withStyle(color))
+                .append(Component.literal(": " + AmountFormatter.format(fluid.getAmount())).withStyle(color))
+                .append(Component.literal(" / " + AmountFormatter.formatFluid(FluidContainerBlockEntity.CAPACITY)).withStyle(TooltipColors.MUTED));
 
-        Component line = Component.empty()
-            .append(fluid.getHoverName().copy().withStyle(color))
-            .append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
-            .append(Component.literal(amountPart).withStyle(ChatFormatting.WHITE))
-            .append(Component.literal(restPart).withStyle(ChatFormatting.GRAY));
+            tooltip.add(line);
+        } else {
+            String formatted = AmountFormatter.formatFluid(0, FluidContainerBlockEntity.CAPACITY);
 
-        tooltip.add(line);
-    }
-    }
-
-    private static ChatFormatting getFluidColor(FluidStack fluid) {
-        if (fluid.is(Fluids.WATER)) {
-            return ChatFormatting.BLUE;
+            tooltip.add(
+                Component.empty()
+                    .append(Component.translatable("tooltip." + XInTech.MODID + ".fluid_title"))
+                    .append(Component.literal(": " + formatted))
+                    .withStyle(TooltipColors.MUTED)
+            );
         }
-        if (fluid.is(Fluids.LAVA)) {
-            return ChatFormatting.GOLD;
+    }
+
+    // Tooltip for fluid tank in GUI FluidContainerScreen
+    public static void renderFluidTankTooltip(
+            GuiGraphicsExtractor graphics,
+            Font font,
+            FluidStack fluid,
+            int amount,
+            int capacity,
+            int mouseX,
+            int mouseY
+    ) {
+        Component title;
+        Component valueLine;
+
+        if (!fluid.isEmpty() && amount > 0) {
+            ChatFormatting color = TooltipColors.forFluid(fluid);
+            title = fluid.getHoverName().copy().withStyle(color);
+            valueLine = Component.empty()
+                .append(Component.literal(AmountFormatter.format(amount)).withStyle(color))
+                .append(Component.literal(" / " + AmountFormatter.formatFluid(capacity)).withStyle(TooltipColors.MUTED));
+        } else {
+            title = Component.translatable("tooltip." + XInTech.MODID + ".fluid_title")
+                .withStyle(TooltipColors.MUTED);
+            valueLine = Component.empty()
+                .append(Component.literal(AmountFormatter.format(0)).withStyle(TooltipColors.MUTED))
+                .append(Component.literal(" / " + AmountFormatter.formatFluid(capacity)).withStyle(TooltipColors.MUTED));
         }
-        return ChatFormatting.WHITE;
+
+        graphics.setComponentTooltipForNextFrame(font, List.of(title, valueLine), mouseX, mouseY);
     }
 }

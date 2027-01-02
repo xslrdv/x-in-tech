@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.xslrdv.xintech.registry.ModDataComponents;
 import com.xslrdv.xintech.registry.ModItems;
+import com.xslrdv.xintech.util.TooltipColors;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -151,9 +152,9 @@ public class EnergyShieldItem extends ShieldItem {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return hasEnergy(stack) ? 0xFF0000 : 0x00FF00;
+        return hasEnergy(stack) ? TooltipColors.ENERGY_BAR : TooltipColors.DURABILITY_BAR;
     }
-
+    
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);

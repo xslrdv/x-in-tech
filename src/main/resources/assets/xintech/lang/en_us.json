@@ -35,9 +35,9 @@
   "tooltip.xintech.open_mode": "%s - Mode menu",
   "tooltip.xintech.open_efficiency": "%s - Efficiency menu",
   "tooltip.xintech.open_modification": "%s - Modification menu",
-  "tooltip.xintech.capacity": "Capacity: %s",
   "tooltip.xintech.fluid_title": "Fluid",
   "tooltip.xintech.stored_fluid": "%s: %s",
+  "tooltip.xintech.item_title": "Item",
 
   "fluid.minecraft.milk": "Milk",
 
@@ -123,13 +123,18 @@
   "block.xintech.item_container": "Item Container",
   "tooltip.xintech.item_container.desc": "Has %s rows and %s columns (%s slots) for storing items in a single block.",
 
+  "item.xintech.item_cluster": "Item Cluster",
   "block.xintech.item_cluster": "Item Cluster",
-  "tooltip.xintech.item_cluster.desc": "Stores up to %s of a single item in a single block.",
-  "tooltip.xintech.item_cluster.stored": "Item: %s x%s",
+  "tooltip.xintech.item_cluster.desc": "Stores massive amounts of a single item.",
+  "tooltip.xintech.item_cluster.stored": "%s: %s",
 
   "item.xintech.fluid_container": "Fluid Container",
   "block.xintech.fluid_container": "Fluid Container",
-  "tooltip.xintech.fluid_container.desc": "Storage for various fluids.",
+  "tooltip.xintech.fluid_container.desc": "Stores various fluids.",
+
+  "item.xintech.energy_container": "Energy Container",
+  "block.xintech.energy_container": "Energy Container",
+  "tooltip.xintech.energy_container.desc": "Stores Forge Energy (FE).",
 
   "item.xintech.wrench": "Wrench",
   "tooltip.xintech.wrench.desc": "Configures transporters",

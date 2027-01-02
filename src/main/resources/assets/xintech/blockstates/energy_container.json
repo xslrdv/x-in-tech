@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "xintech:block/energy_container"
+    }
+  }
+}

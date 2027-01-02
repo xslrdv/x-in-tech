@@ -3,8 +3,8 @@ package com.xslrdv.xintech.client.tooltip;
 import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.item.EnergyCellItem;
 import com.xslrdv.xintech.util.AmountFormatter;
+import com.xslrdv.xintech.util.TooltipColors;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -17,16 +17,19 @@ public final class EnergyCellTooltip {
     public static void addItemTooltip(ItemStack stack, List<Component> tooltip) {
         tooltip.add(
             Component.translatable("tooltip." + XInTech.MODID + ".energy_cell.desc")
-                .withStyle(ChatFormatting.GRAY)
+                .withStyle(TooltipColors.MUTED)
         );
 
         if (stack.getItem() instanceof EnergyCellItem cell) {
             int stored = EnergyCellItem.getStoredEnergy(stack);
             int capacity = cell.getCapacity();
-            tooltip.add(
-                Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", AmountFormatter.formatEnergy(stored, capacity))
-                    .withStyle(ChatFormatting.RED)
-            );
+
+            Component line = Component.empty()
+                .append(Component.translatable("tooltip." + XInTech.MODID + ".energy_title").withStyle(TooltipColors.ENERGY))
+                .append(Component.literal(": " + AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
+                .append(Component.literal(" / " + AmountFormatter.formatEnergy(capacity)).withStyle(TooltipColors.MUTED));
+
+            tooltip.add(line);
         }
     }
 }

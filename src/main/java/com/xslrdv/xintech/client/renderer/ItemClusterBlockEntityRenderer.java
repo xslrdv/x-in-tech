@@ -17,9 +17,12 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 
 public class ItemClusterBlockEntityRenderer implements BlockEntityRenderer<ItemClusterBlockEntity, ItemClusterRenderState> {
@@ -52,17 +55,26 @@ public class ItemClusterBlockEntityRenderer implements BlockEntityRenderer<ItemC
         state.storedCount = count;
         state.facing = be.getBlockState().getValue(ItemClusterBlock.FACING);
 
+        if (be.getLevel() != null) {
+            BlockPos frontPos = be.getBlockPos().relative(state.facing);
+            int blockLight = be.getLevel().getBrightness(LightLayer.BLOCK, frontPos);
+            int skyLight = be.getLevel().getBrightness(LightLayer.SKY, frontPos);
+            state.lightCoords = (skyLight << 20) | (blockLight << 4);
+        }
+
         if (!template.isEmpty() && count > 0) {
+            state.isBlock = template.getItem() instanceof BlockItem;
             state.formattedCount = AmountFormatter.format(count);
             this.itemModelResolver.updateForTopItem(
                 state.itemState,
                 template,
-                ItemDisplayContext.GUI,
+                ItemDisplayContext.FIXED,
                 be.getLevel(),
                 null,
                 0
             );
         } else {
+            state.isBlock = false;
             state.formattedCount = "";
             state.itemState.clear();
         }
@@ -92,11 +104,17 @@ public class ItemClusterBlockEntityRenderer implements BlockEntityRenderer<ItemC
         };
         poseStack.mulPose(new Matrix4f().rotate(Axis.YP.rotationDegrees(angle)));
 
-        poseStack.translate(0.0D, 0.0D, -0.51D);
+        poseStack.translate(0.0D, 0.0D, -0.501D);
 
+        // Item
         poseStack.pushPose();
-        poseStack.translate(0.0D, 0.12D, 0.01D);
-        poseStack.scale(0.45F, 0.45F, 0.45F);
+        if (state.isBlock) {
+            poseStack.translate(0.0D, 0.15D, -0.025D);
+            poseStack.scale(0.65F, 0.65F, 0.08F);
+        } else {
+            poseStack.translate(0.0D, 0.15D, -0.015D);
+            poseStack.scale(0.45F, 0.45F, 0.06F);
+        }
         poseStack.mulPose(new Matrix4f().rotate(Axis.YP.rotationDegrees(180.0F)));
         state.itemState.submit(
             poseStack,
@@ -107,8 +125,9 @@ public class ItemClusterBlockEntityRenderer implements BlockEntityRenderer<ItemC
         );
         poseStack.popPose();
 
+        // Text count
         poseStack.pushPose();
-        poseStack.translate(0.0D, -0.19D, -0.005D);
+        poseStack.translate(0.0D, -0.19D, -0.002D);
         poseStack.mulPose(new Matrix4f().rotate(Axis.YP.rotationDegrees(180.0F)));
         float scale = 0.022F;
         poseStack.scale(scale, -scale, scale);
@@ -122,7 +141,7 @@ public class ItemClusterBlockEntityRenderer implements BlockEntityRenderer<ItemC
             false,
             Font.DisplayMode.NORMAL,
             state.lightCoords,
-            0xFFAAAAAA,
+            0xFFFFFFFF,
             0,
             0
         );

@@ -4,8 +4,8 @@ import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.entity.FurnaceGeneratorBlockEntity;
 import com.xslrdv.xintech.item.FurnaceGeneratorItem;
 import com.xslrdv.xintech.util.AmountFormatter;
+import com.xslrdv.xintech.util.TooltipColors;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -21,15 +21,18 @@ public final class FurnaceGeneratorTooltip {
     public static void addItemTooltip(ItemStack stack, List<Component> tooltip) {
         tooltip.add(
             Component.translatable("tooltip." + XInTech.MODID + ".furnace_generator.desc")
-                .withStyle(ChatFormatting.GRAY)
+                .withStyle(TooltipColors.MUTED)
         );
 
         int stored = FurnaceGeneratorItem.getStoredEnergy(stack);
         int capacity = FurnaceGeneratorBlockEntity.CAPACITY;
-        tooltip.add(
-            Component.translatable("tooltip." + XInTech.MODID + ".stored_energy", AmountFormatter.formatEnergy(stored, capacity))
-                .withStyle(ChatFormatting.RED)
-        );
+
+        Component line = Component.empty()
+            .append(Component.translatable("tooltip." + XInTech.MODID + ".energy_title").withStyle(TooltipColors.ENERGY))
+            .append(Component.literal(": " + AmountFormatter.format(stored)).withStyle(TooltipColors.ENERGY))
+            .append(Component.literal(" / " + AmountFormatter.formatEnergy(capacity)).withStyle(TooltipColors.MUTED));
+
+        tooltip.add(line);
     }
 
     // Tooltip for line of energy in GUI FurnaceGeneratorScreen
@@ -42,9 +45,10 @@ public final class FurnaceGeneratorTooltip {
             int mouseY
     ) {
         Component title = Component.translatable("tooltip." + XInTech.MODID + ".energy_title")
-            .withStyle(ChatFormatting.WHITE);
-        Component amount = Component.literal(AmountFormatter.formatEnergy(energy, maxEnergy))
-            .withStyle(ChatFormatting.GRAY);
+            .withStyle(TooltipColors.ENERGY);
+        Component amount = Component.empty()
+            .append(Component.literal(AmountFormatter.format(energy)).withStyle(TooltipColors.ENERGY))
+            .append(Component.literal(" / " + AmountFormatter.formatEnergy(maxEnergy)).withStyle(TooltipColors.MUTED));
 
         graphics.setComponentTooltipForNextFrame(font, List.of(title, amount), mouseX, mouseY);
     }

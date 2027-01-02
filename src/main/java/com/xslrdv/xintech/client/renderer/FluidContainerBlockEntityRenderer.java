@@ -5,6 +5,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.block.container.entity.FluidContainerBlockEntity;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -14,6 +15,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -27,6 +29,9 @@ public class FluidContainerBlockEntityRenderer implements BlockEntityRenderer<Fl
     private static final float MAX_Z = 11.98F / 16.0F;
     private static final float MIN_Y = 2.02F / 16.0F;
     private static final float MAX_Y = 13.98F / 16.0F;
+
+    private static final Identifier WHITE_TEXTURE =
+        Identifier.fromNamespaceAndPath(XInTech.MODID, "textures/misc/white.png");
 
     public FluidContainerBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -74,7 +79,7 @@ public class FluidContainerBlockEntityRenderer implements BlockEntityRenderer<Fl
 
         submitNodeCollector.submitCustomGeometry(
             poseStack,
-            RenderTypes.debugFilledBox(),
+            RenderTypes.entityTranslucent(WHITE_TEXTURE),
             (pose, consumer) -> {
                 Matrix4f mat = pose.pose();
                 drawFluidBox(consumer, mat, MIN_X, MIN_Y, MIN_Z, MAX_X, topY, MAX_Z, r, g, b, a, light);

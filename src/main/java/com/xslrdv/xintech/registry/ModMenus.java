@@ -1,6 +1,7 @@
 package com.xslrdv.xintech.registry;
 
 import com.xslrdv.xintech.XInTech;
+import com.xslrdv.xintech.menu.EnergyContainerMenu;
 import com.xslrdv.xintech.menu.FabricatorMenu;
 import com.xslrdv.xintech.menu.FluidContainerMenu;
 import com.xslrdv.xintech.menu.FurnaceGeneratorMenu;
@@ -32,6 +33,9 @@ public class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<FluidContainerMenu>> FLUID_CONTAINER =
         MENUS.register("fluid_container", () -> IMenuTypeExtension.create(FluidContainerMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<EnergyContainerMenu>> ENERGY_CONTAINER =
+        MENUS.register("energy_container", () -> IMenuTypeExtension.create(EnergyContainerMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<FurnaceGeneratorMenu>> FURNACE_GENERATOR =
         MENUS.register("furnace_generator", () -> IMenuTypeExtension.create(FurnaceGeneratorMenu::new));
