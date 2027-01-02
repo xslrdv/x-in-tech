@@ -1,0 +1,7 @@
+{
+  "parent": "xintech:block/item_transporter_extract",
+  "textures": {
+    "0": "xintech:block/energy_transporter",
+    "particle": "xintech:block/energy_transporter"
+  }
+}

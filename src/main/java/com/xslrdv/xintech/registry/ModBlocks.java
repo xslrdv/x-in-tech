@@ -6,6 +6,8 @@ import com.xslrdv.xintech.block.FurnaceGeneratorBlock;
 import com.xslrdv.xintech.block.container.FluidContainerBlock;
 import com.xslrdv.xintech.block.container.ItemClusterBlock;
 import com.xslrdv.xintech.block.container.ItemContainerBlock;
+import com.xslrdv.xintech.block.transporter.EnergyTransporterBlock;
+import com.xslrdv.xintech.block.transporter.FluidTransporterBlock;
 import com.xslrdv.xintech.block.transporter.ItemTransporterBlock;
 
 import net.minecraft.world.level.block.Block;
@@ -64,6 +66,24 @@ public class ModBlocks {
         BLOCKS.registerBlock(
             "item_transporter",
             props -> new ItemTransporterBlock(props
+                .strength(3F, 5.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
+    public static final DeferredBlock<Block> FLUID_TRANSPORTER =
+        BLOCKS.registerBlock(
+            "fluid_transporter",
+            props -> new FluidTransporterBlock(props
+                .strength(3F, 5.0F)
+                .sound(BlockSoundSets.IRON)
+                .noOcclusion())
+        );
+
+    public static final DeferredBlock<Block> ENERGY_TRANSPORTER =
+        BLOCKS.registerBlock(
+            "energy_transporter",
+            props -> new EnergyTransporterBlock(props
                 .strength(3F, 5.0F)
                 .sound(BlockSoundSets.IRON)
                 .noOcclusion())

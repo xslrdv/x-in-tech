@@ -127,6 +127,7 @@
   "tooltip.xintech.item_cluster.desc": "Stores up to %s of a single item in a single block.",
   "tooltip.xintech.item_cluster.stored": "Item: %s x%s",
 
+  "item.xintech.fluid_container": "Fluid Container",
   "block.xintech.fluid_container": "Fluid Container",
   "tooltip.xintech.fluid_container.desc": "Storage for various fluids.",
 
@@ -135,6 +136,12 @@
 
   "block.xintech.item_transporter": "Item Transporter",
   "tooltip.xintech.item_transporter.desc": "Basic item transfer: 1 item/s",
+
+  "block.xintech.fluid_transporter": "Fluid Transporter",
+  "tooltip.xintech.fluid_transporter.desc": "Basic fluid transfer: 1000 mB/s",
+
+  "block.xintech.energy_transporter": "Energy Transporter",
+  "tooltip.xintech.energy_transporter.desc": "Basic energy transfer: 500 FE/t",
 
   "item.xintech.furnace_generator": "Furnace Generator",
   "block.xintech.furnace_generator": "Furnace Generator",

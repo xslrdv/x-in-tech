@@ -7,6 +7,8 @@
     "xintech:item_cluster",
     "xintech:fluid_container",
     "xintech:item_transporter",
+    "xintech:fluid_transporter",
+    "xintech:energy_transporter",
     "xintech:furnace_generator"
   ]
 }

@@ -26,23 +26,22 @@ public final class FluidContainerTooltip {
         SimpleFluidContent content = stack.getOrDefault(ModDataComponents.STORED_FLUID.get(), SimpleFluidContent.EMPTY);
         FluidStack fluid = content.copy();
 
-        if (!fluid.isEmpty()) {
-            ChatFormatting color = getFluidColor(fluid);
-            tooltip.add(
-                Component.translatable(
-                    "tooltip." + XInTech.MODID + ".stored_fluid",
-                    fluid.getHoverName(),
-                    AmountFormatter.formatFluid(fluid.getAmount(), FluidContainerBlockEntity.CAPACITY)
-                ).withStyle(color)
-            );
-        } else {
-            tooltip.add(
-                Component.translatable(
-                    "tooltip." + XInTech.MODID + ".capacity",
-                    AmountFormatter.formatFluid(FluidContainerBlockEntity.CAPACITY)
-                ).withStyle(ChatFormatting.GRAY)
-            );
-        }
+    if (!fluid.isEmpty()) {
+        ChatFormatting color = getFluidColor(fluid);
+        String formatted = AmountFormatter.formatFluid(fluid.getAmount(), FluidContainerBlockEntity.CAPACITY);
+
+        int splitIndex = formatted.indexOf(" / ");
+        String amountPart = splitIndex != -1 ? formatted.substring(0, splitIndex) : formatted;
+        String restPart = splitIndex != -1 ? formatted.substring(splitIndex) : "";
+
+        Component line = Component.empty()
+            .append(fluid.getHoverName().copy().withStyle(color))
+            .append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
+            .append(Component.literal(amountPart).withStyle(ChatFormatting.WHITE))
+            .append(Component.literal(restPart).withStyle(ChatFormatting.GRAY));
+
+        tooltip.add(line);
+    }
     }
 
     private static ChatFormatting getFluidColor(FluidStack fluid) {

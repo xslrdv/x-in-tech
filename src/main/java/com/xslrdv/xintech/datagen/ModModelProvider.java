@@ -31,6 +31,8 @@ public class ModModelProvider extends ModelProvider {
         ModItems.ITEM_CLUSTER.get(),
         ModItems.FLUID_CONTAINER.get(),
         ModItems.ITEM_TRANSPORTER.get(),
+        ModItems.FLUID_TRANSPORTER.get(),
+        ModItems.ENERGY_TRANSPORTER.get(),
         ModItems.FURNACE_GENERATOR.get()
     );
 
@@ -40,6 +42,8 @@ public class ModModelProvider extends ModelProvider {
         ModBlocks.ITEM_CLUSTER,
         ModBlocks.FLUID_CONTAINER,
         ModBlocks.ITEM_TRANSPORTER,
+        ModBlocks.FLUID_TRANSPORTER,
+        ModBlocks.ENERGY_TRANSPORTER,
         ModBlocks.FURNACE_GENERATOR
     );
 

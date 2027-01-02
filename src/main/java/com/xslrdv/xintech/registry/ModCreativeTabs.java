@@ -64,6 +64,8 @@ public class ModCreativeTabs {
 
                 output.accept(ModItems.WRENCH.get());
                 output.accept(ModItems.ITEM_TRANSPORTER.get());
+                output.accept(ModItems.FLUID_TRANSPORTER.get());
+                output.accept(ModItems.ENERGY_TRANSPORTER.get());
 
                 output.accept(ModItems.FURNACE_GENERATOR.get());
             })

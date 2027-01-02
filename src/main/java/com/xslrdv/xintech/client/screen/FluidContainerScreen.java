@@ -122,7 +122,7 @@ public class FluidContainerScreen extends AbstractContainerScreen<FluidContainer
 
     private static ChatFormatting getFluidChatColor(FluidStack fluid) {
         if (fluid.is(Fluids.WATER)) {
-            return ChatFormatting.AQUA;
+            return ChatFormatting.BLUE;
         }
         if (fluid.is(Fluids.LAVA)) {
             return ChatFormatting.GOLD;

@@ -6,6 +6,8 @@ import com.xslrdv.xintech.block.container.entity.ItemClusterBlockEntity;
 import com.xslrdv.xintech.block.container.entity.ItemContainerBlockEntity;
 import com.xslrdv.xintech.block.entity.FabricatorBlockEntity;
 import com.xslrdv.xintech.block.entity.FurnaceGeneratorBlockEntity;
+import com.xslrdv.xintech.block.transporter.entity.EnergyTransporterBlockEntity;
+import com.xslrdv.xintech.block.transporter.entity.FluidTransporterBlockEntity;
 import com.xslrdv.xintech.block.transporter.entity.ItemTransporterBlockEntity;
 
 import net.minecraft.core.registries.Registries;
@@ -61,6 +63,24 @@ public class ModBlockEntities {
             () -> new BlockEntityType<>(
                 ItemTransporterBlockEntity::new,
                 ModBlocks.ITEM_TRANSPORTER.get()
+            )
+        );
+
+    public static final Supplier<BlockEntityType<FluidTransporterBlockEntity>> FLUID_TRANSPORTER =
+        BLOCK_ENTITIES.register(
+            "fluid_transporter",
+            () -> new BlockEntityType<>(
+                FluidTransporterBlockEntity::new,
+                ModBlocks.FLUID_TRANSPORTER.get()
+            )
+        );
+
+    public static final Supplier<BlockEntityType<EnergyTransporterBlockEntity>> ENERGY_TRANSPORTER =
+        BLOCK_ENTITIES.register(
+            "energy_transporter",
+            () -> new BlockEntityType<>(
+                EnergyTransporterBlockEntity::new,
+                ModBlocks.ENERGY_TRANSPORTER.get()
             )
         );
 

@@ -43,7 +43,7 @@ public class FurnaceGeneratorBlockEntity extends BlockEntity implements WorldlyC
     public static final int CONTAINER_SIZE = 2;
 
     public static final int CAPACITY = 20_000;
-    public static final int MAX_OUTPUT = 250;
+    public static final int MAX_OUTPUT = 50; // FE per operation
 
     private static final int[] ALL_SLOTS = new int[]{FUEL_SLOT, CHARGE_SLOT};
     private static final int[] NO_SLOTS = new int[0];

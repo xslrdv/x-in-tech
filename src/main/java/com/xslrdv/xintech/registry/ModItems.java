@@ -144,6 +144,18 @@ public class ModItems {
             ModBlocks.ITEM_TRANSPORTER
         );
 
+    public static final DeferredItem<BlockItem> FLUID_TRANSPORTER =
+        ITEMS.registerSimpleBlockItem(
+            "fluid_transporter",
+            ModBlocks.FLUID_TRANSPORTER
+        );
+
+    public static final DeferredItem<BlockItem> ENERGY_TRANSPORTER =
+        ITEMS.registerSimpleBlockItem(
+            "energy_transporter",
+            ModBlocks.ENERGY_TRANSPORTER
+        );
+
     public static final DeferredItem<FurnaceGeneratorItem> FURNACE_GENERATOR =
         ITEMS.registerItem(
             "furnace_generator",
