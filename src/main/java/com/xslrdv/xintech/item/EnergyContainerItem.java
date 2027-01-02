@@ -14,6 +14,17 @@ public class EnergyContainerItem extends BlockItem {
         super(block, properties.stacksTo(1));
     }
 
+    public static int getStoredEnergy(ItemStack stack) {
+        return stack.getOrDefault(ModDataComponents.STORED_ENERGY.get(), 0);
+    }
+
+    public static void setStoredEnergy(ItemStack stack, int energy) {
+        stack.set(
+            ModDataComponents.STORED_ENERGY.get(),
+            Math.clamp(energy, 0, EnergyContainerBlockEntity.CAPACITY)
+        );
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack) {
         return true;
@@ -21,7 +32,7 @@ public class EnergyContainerItem extends BlockItem {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        int energy = stack.getOrDefault(ModDataComponents.STORED_ENERGY.get(), 0);
+        int energy = getStoredEnergy(stack);
         if (energy <= 0) {
             return 0;
         }

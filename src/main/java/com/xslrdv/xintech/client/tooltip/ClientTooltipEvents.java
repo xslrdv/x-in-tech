@@ -56,6 +56,12 @@ public final class ClientTooltipEvents {
         else if (stack.is(ModItems.ITEM_TRANSPORTER.get())) {
             ItemTransporterTooltip.addItemTooltip(stack, event.getToolTip());
         }
+        else if (stack.is(ModItems.FLUID_TRANSPORTER.get())) {
+            FluidTransporterTooltip.addItemTooltip(stack, event.getToolTip());
+        }
+        else if (stack.is(ModItems.ENERGY_TRANSPORTER.get())) {
+            EnergyTransporterTooltip.addItemTooltip(stack, event.getToolTip());
+        }
         else if (stack.is(ModItems.FURNACE_GENERATOR.get())) {
             FurnaceGeneratorTooltip.addItemTooltip(stack, event.getToolTip());
         }

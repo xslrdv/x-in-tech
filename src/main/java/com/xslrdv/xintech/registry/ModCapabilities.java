@@ -1,5 +1,6 @@
 package com.xslrdv.xintech.registry;
 
+import com.xslrdv.xintech.block.container.entity.EnergyContainerBlockEntity;
 import com.xslrdv.xintech.block.entity.FabricatorBlockEntity;
 import com.xslrdv.xintech.item.EnergyCellItem;
 import com.xslrdv.xintech.item.EnergyShieldItem;
@@ -30,6 +31,18 @@ public class ModCapabilities {
                 );
             },
             ModItems.ENERGY_CELL.get()
+        );
+
+        event.registerItem(
+            Capabilities.Energy.ITEM,
+            (stack, access) -> new ItemAccessEnergyHandler(
+                access,
+                ModDataComponents.STORED_ENERGY.get(),
+                EnergyContainerBlockEntity.CAPACITY,
+                EnergyContainerBlockEntity.TRANSFER_RATE,
+                EnergyContainerBlockEntity.TRANSFER_RATE
+            ),
+            ModItems.ENERGY_CONTAINER.get()
         );
 
         event.registerItem(
