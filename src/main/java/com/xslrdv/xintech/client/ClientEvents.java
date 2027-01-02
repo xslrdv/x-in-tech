@@ -2,12 +2,17 @@ package com.xslrdv.xintech.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.xslrdv.xintech.XInTech;
+import com.xslrdv.xintech.block.container.entity.FluidContainerBlockEntity;
 import com.xslrdv.xintech.block.container.entity.ItemClusterBlockEntity;
 import com.xslrdv.xintech.client.hud.ClientHud;
+import com.xslrdv.xintech.client.renderer.FluidContainerBlockEntityRenderer;
+import com.xslrdv.xintech.client.renderer.FluidContainerRenderState;
+import com.xslrdv.xintech.client.renderer.FluidContainerSpecialRenderer;
 import com.xslrdv.xintech.client.renderer.ItemClusterBlockEntityRenderer;
 import com.xslrdv.xintech.client.renderer.ItemClusterRenderState;
 import com.xslrdv.xintech.client.screen.EfficiencyScreen;
 import com.xslrdv.xintech.client.screen.FabricatorScreen;
+import com.xslrdv.xintech.client.screen.FluidContainerScreen;
 import com.xslrdv.xintech.client.screen.FurnaceGeneratorScreen;
 import com.xslrdv.xintech.client.screen.ItemClusterScreen;
 import com.xslrdv.xintech.client.screen.ItemContainerScreen;
@@ -15,6 +20,7 @@ import com.xslrdv.xintech.client.screen.ModeScreen;
 import com.xslrdv.xintech.client.screen.ModificationScreen;
 import com.xslrdv.xintech.item.disintegrator.DisintegratorItem;
 import com.xslrdv.xintech.menu.FabricatorMenu;
+import com.xslrdv.xintech.menu.FluidContainerMenu;
 import com.xslrdv.xintech.menu.FurnaceGeneratorMenu;
 import com.xslrdv.xintech.menu.ItemClusterMenu;
 import com.xslrdv.xintech.menu.ItemContainerMenu;
@@ -81,6 +87,11 @@ public class ClientEvents {
                     ItemClusterScreen::new
             );
             helper.register(
+                ModMenus.FLUID_CONTAINER.getId(),
+                (MenuScreens.ScreenConstructor<FluidContainerMenu, FluidContainerScreen>)
+                    FluidContainerScreen::new
+            );
+            helper.register(
                 ModMenus.FURNACE_GENERATOR.getId(),
                 (MenuScreens.ScreenConstructor<FurnaceGeneratorMenu, FurnaceGeneratorScreen>)
                     FurnaceGeneratorScreen::new
@@ -93,6 +104,20 @@ public class ClientEvents {
             helper.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlockEntities.ITEM_CLUSTER.get()),
                 provider
+            );
+
+            BlockEntityRendererProvider<FluidContainerBlockEntity, FluidContainerRenderState> fluidProvider =
+                FluidContainerBlockEntityRenderer::new;
+            helper.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlockEntities.FLUID_CONTAINER.get()),
+                fluidProvider
+            );
+        });
+
+        event.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, helper -> {
+            helper.register(
+                Identifier.fromNamespaceAndPath(XInTech.MODID, "fluid_container_fluid"),
+                FluidContainerSpecialRenderer.Unbaked.MAP_CODEC
             );
         });
     }

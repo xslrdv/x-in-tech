@@ -34,6 +34,7 @@ import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.fml.ModContainer;
 
 import net.minecraft.resources.Identifier;
@@ -44,6 +45,8 @@ public class XInTech {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
     public XInTech(IEventBus modEventBus, ModContainer modContainer) {
+        NeoForgeMod.enableMilkFluid();
+
         ModDataComponents.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
@@ -54,6 +57,7 @@ public class XInTech {
         ModSounds.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModDataMaps.register(modEventBus);
+
     }
 
     public static Identifier id(String path) {

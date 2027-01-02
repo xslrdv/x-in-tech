@@ -4,6 +4,7 @@ import com.xslrdv.xintech.XInTech;
 import com.xslrdv.xintech.item.EnergyCellItem;
 import com.xslrdv.xintech.item.ModuleItem;
 import com.xslrdv.xintech.item.FabricatorItem;
+import com.xslrdv.xintech.item.FluidContainerItem;
 import com.xslrdv.xintech.item.FurnaceGeneratorItem;
 import com.xslrdv.xintech.item.UpgradeItem;
 import com.xslrdv.xintech.item.WrenchItem;
@@ -129,10 +130,10 @@ public class ModItems {
             ModBlocks.ITEM_CLUSTER
         );
 
-    public static final DeferredItem<BlockItem> FLUID_CONTAINER =
-        ITEMS.registerSimpleBlockItem(
+    public static final DeferredItem<FluidContainerItem> FLUID_CONTAINER =
+        ITEMS.registerItem(
             "fluid_container",
-            ModBlocks.FLUID_CONTAINER
+            props -> new FluidContainerItem(ModBlocks.FLUID_CONTAINER.get(), props)
         );
 
     public static final DeferredItem<Item> WRENCH = ITEMS.registerItem("wrench", WrenchItem::new);

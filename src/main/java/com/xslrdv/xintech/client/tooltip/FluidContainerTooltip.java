@@ -31,9 +31,9 @@ public final class FluidContainerTooltip {
             tooltip.add(
                 Component.translatable(
                     "tooltip." + XInTech.MODID + ".stored_fluid",
-                    fluid.getHoverName().copy().withStyle(color),
+                    fluid.getHoverName(),
                     AmountFormatter.formatFluid(fluid.getAmount(), FluidContainerBlockEntity.CAPACITY)
-                ).withStyle(ChatFormatting.GRAY)
+                ).withStyle(color)
             );
         } else {
             tooltip.add(
@@ -47,7 +47,7 @@ public final class FluidContainerTooltip {
 
     private static ChatFormatting getFluidColor(FluidStack fluid) {
         if (fluid.is(Fluids.WATER)) {
-            return ChatFormatting.AQUA;
+            return ChatFormatting.BLUE;
         }
         if (fluid.is(Fluids.LAVA)) {
             return ChatFormatting.GOLD;

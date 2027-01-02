@@ -140,7 +140,7 @@
 
 	"display": {
     "ground": {
-			"scale": [2, 2, 2]
+			"scale": [0.8, 0.8, 0.8]
 		},
 		"gui": {
 			"rotation": [20, 45, 0],

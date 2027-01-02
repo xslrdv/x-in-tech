@@ -1,6 +1,18 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "xintech:block/fluid_container"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:special",
+        "base": "xintech:block/fluid_container",
+        "model": {
+          "type": "xintech:fluid_container_fluid"
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "xintech:block/fluid_container"
+      }
+    ]
   }
 }
